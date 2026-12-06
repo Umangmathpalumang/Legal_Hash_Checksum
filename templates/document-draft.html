@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>General document editor | Legal Hash Checksum</title><meta name="description" content="Draft and print a general letter, matter note or cover sheet in your browser, with no document upload.">
+<link rel="canonical" href="https://legalhashchecksum.com/document-draft"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/site.css?v=20261206-global"><link rel="stylesheet" href="/static/global.css?v=20261206-global">
+<script src="/static/analytics.js?v=20261206-global"></script><script src="/static/global.js?v=20261206-global"></script><script src="/static/site.js?v=20261206-global" defer></script>
+<script src="/static/document-draft.js?v=20261206-global" defer></script></head><body class="lhc-site lhc-draft"><!-- site-header -->
+<main id="site-main" class="site-container global-page no-print" tabindex="-1">
+<p class="site-kicker">WORLDWIDE · DOCUMENTS</p><h1>Give your draft a clear format.</h1><p class="global-lede">Create a letter, matter note or document cover sheet. Preview it, then print or save a PDF. Text stays on this page unless you download it.</p>
+<div class="draft-layout"><form id="draft-form" class="global-card"><h2>Document details</h2>
+<label>Document title<input id="draft-title" maxlength="160" required placeholder="Matter note"></label><div class="global-fields">
+<label>Reference (optional)<input id="draft-reference" maxlength="120"></label><label>Date<input type="date" id="draft-date" required></label>
+<label>Prepared by (optional)<input id="draft-author" maxlength="160"></label><label>Recipient (optional)<input id="draft-recipient" maxlength="160"></label>
+<label>Jurisdiction / context (optional)<input id="draft-jurisdiction" maxlength="120"></label></div>
+<label>Document text<textarea id="draft-text" rows="12" maxlength="100000" required placeholder="Write or paste your draft. Use blank lines between paragraphs."></textarea></label>
+<p class="form-help">This is a general editor. Add and review any wording or formalities required for your matter.</p>
+<div class="global-actions"><button type="submit" class="site-button site-button-primary">Preview document</button><button type="button" class="site-button site-button-outline" id="draft-download">Download text</button></div><p id="draft-status" role="status"></p></form>
+<aside class="global-card draft-guide"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#file"/></svg><h2>Ready to review</h2><p>Preview keeps your paragraphs, reference and author details together. Long text continues across pages.</p><p>Use your browser’s <strong>Save as PDF</strong> destination after selecting Print / Save PDF.</p><p>Need a prescribed Indian form?</p><a href="/tools?region=india&amp;category=documents">Browse India documents</a></aside></div></main>
+<section id="draft-preview" hidden aria-label="Document preview"><div class="draft-toolbar no-print"><button id="draft-edit" class="site-button site-button-outline" type="button">Edit document</button><button id="draft-print" class="site-button site-button-primary" type="button">Print / Save PDF</button></div><article id="document-paper" class="document-paper"></article></section>
+<!-- site-footer --></body></html>

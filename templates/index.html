@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="/static/analytics.js?v=20261120-tracking"></script>
+<script src="/static/analytics.js?v=20261206-global"></script>
 <!-- AI & Search Engine Optimization (GEO) Schema -->
 <script type="application/ld+json">
 {
@@ -16,7 +16,7 @@
     "price": "0",
     "priceCurrency": "INR"
   },
-  "description": "Zero-trust browser-based digital evidence hashing and court-ready certificate generator supporting BSA Section 63(4)(c) in India and US Federal Rules of Evidence (FRE) Rule 902(13) & (14)."
+  "description": "Browser-based file hashing and integrity reports for worldwide use, with separate BSA certificate drafts for India."
 }
 </script>
 <meta charset="UTF-8">
@@ -267,9 +267,11 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tx);min-height:100
 }
 </script>
 
-<link rel="stylesheet" href="/static/site.css">
+<link rel="stylesheet" href="/static/site.css?v=20261206-global">
 <link rel="stylesheet" href="/static/evidence.css">
-<script src="/static/site.js" defer></script>
+<script src="/static/site.js?v=20261206-global" defer></script>
+<script src="/static/global.js?v=20261206-global"></script>
+<link rel="stylesheet" href="/static/global.css?v=20261206-global">
 </head>
 <body class="lhc-hash">
 
@@ -279,7 +281,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tx);min-height:100
     <div>
       <p class="hash-kicker"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#shield"/></svg> DIGITAL EVIDENCE</p>
       <h1>File Hash Generator</h1>
-      <p class="hash-lede">Generate a fingerprint for one file or a batch, compare a recorded hash, and prepare a certificate draft.</p>
+      <p class="hash-lede">Generate a fingerprint for one file or a batch, compare a recorded hash, and download an integrity report. India’s certificate drafts are also available.</p>
     </div>
     <button class="hash-theme" id="themeBtn" onclick="toggleTheme()" type="button" aria-label="Toggle theme"><span id="themeIcon"></span></button>
   </div>
@@ -370,6 +372,10 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tx);min-height:100
     <div class="vres" id="vres"></div>
   </div>
 
+  <section class="box no-print" aria-label="Worldwide integrity report" style="margin-top:24px;padding:20px">
+    <h2 style="font-size:18px;margin:0 0 8px">Worldwide integrity report</h2><p style="font-size:14px;color:var(--tx2);margin-bottom:14px">Export the computed file names, sizes and hashes without a country-specific certificate.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px"><button type="button" class="bcert" onclick="printHashReport()">Print / Save report PDF</button><button type="button" class="bcert" onclick="downloadHashReport()">Download report CSV</button></div>
+  </section>
   <!-- Certificate section -->
   <div class="psec" id="psec">
     <div class="psec-title">
@@ -377,7 +383,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tx);min-height:100
         <rect x="3" y="3" width="18" height="18" rx="2"/>
         <line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/>
       </svg>
-      Generate Certificate -- The Schedule [See section 63(4)(c)]
+      India certificate drafts — BSA Section 63(4)(c)
     </div>
     <div id="cert-file-selector" style="display:none;margin-bottom:1rem">
       <label style="font-size:12px;color:var(--tx2);font-weight:500;display:block;margin-bottom:4px">Select file for certificate</label>
@@ -541,7 +547,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tx);min-height:100
 	<div style="margin-bottom:14px;">
   	<select id="jurisdictionSelect" style="width:100%;background:var(--s2);border:1px solid var(--bd2);border-radius:6px;padding:9px 12px;font-size:13px;font-family:var(--sans);color:var(--tx);outline:none;">
     	<option value="BSA">India: Bharatiya Sakshya Adhiniyam, 2023 (BSA § 63(4)(c))</option>
-    	<option value="FRE">United States: Federal Rules of Evidence (FRE Rule 902(13) & 902(14))</option>
+
   	</select>
 	</div>
 
@@ -574,7 +580,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tx);min-height:100
   <section class="info">
     <h2>Hash algorithms</h2>
     <div class="acards">
-      <div class="ac"><div class="ac-n">MD5</div><div class="ac-b">128-bit &middot; 32 hex chars</div><div class="ac-d">Fast integrity checks. Widely accepted in Indian courts.</div></div>
+      <div class="ac"><div class="ac-n">MD5</div><div class="ac-b">128-bit &middot; 32 hex chars</div><div class="ac-d">Legacy checksum. Prefer SHA-256 for stronger collision resistance.</div></div>
       <div class="ac"><div class="ac-n">SHA-1</div><div class="ac-b">160-bit &middot; 40 hex chars</div><div class="ac-d">Common in older forensic tools and software.</div></div>
       <div class="ac"><div class="ac-n">SHA-256</div><div class="ac-b">256-bit &middot; 64 hex chars</div><div class="ac-d">Recommended for modern legal filings. Strong collision resistance.</div></div>
       <div class="ac"><div class="ac-n">SHA-512</div><div class="ac-b">512-bit &middot; 128 hex chars</div><div class="ac-d">Maximum strength for critical or high-value evidence files.</div></div>
@@ -609,7 +615,8 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tx);min-height:100
 let F=null;
 let FILES=[];  // all selected files
 let currentFileIdx=0;
-let allResults={};  // { filename: { MD5: '...', 'SHA-1': '...', ... } }
+let allResults=Object.create(null);
+let allResultMetadata=Object.create(null);  // { filename: { MD5: '...', 'SHA-1': '...', ... } }
 const HR={};
 
 function fmtSz(b){if(b<1024)return b+' B';if(b<1048576)return(b/1024).toFixed(1)+' KB';if(b<1073741824)return(b/1048576).toFixed(2)+' MB';return(b/1073741824).toFixed(2)+' GB'}
@@ -942,7 +949,7 @@ function filesSelected(fileList){
   if(!fileList||!fileList.length)return;
   FILES=Array.from(fileList);
   window.gaEvent?.('file_selected',{file_count:FILES.length});
-  allResults={};
+  allResults=Object.create(null); allResultMetadata=Object.create(null);
   F=FILES[0];
   currentFileIdx=0;
   const multi=FILES.length>1;
@@ -988,7 +995,7 @@ async function startHashAll(){
   document.getElementById('con').style.display='block';
   ['rcard','cpyall','vsec','psec'].forEach(id=>document.getElementById(id).style.display='none');
   sp(0,'Processing '+FILES.length+' files...');
-  allResults={};
+  allResults=Object.create(null); allResultMetadata=Object.create(null);
   const totalT=performance.now();
   let completedFiles=0;
   await clog(di('$ ')+hi('hash_engine --multi-file --count='+FILES.length+' --algorithms='+algos.join(',')),0);
@@ -1003,7 +1010,10 @@ async function startHashAll(){
     catch(e){await clog(er('[X] Read failed: '+e.message),0);continue;}
     try{
       const results=await hashInWorker(buf,algos);
-      allResults[file.name]=results;
+      let resultName=file.name, duplicate=2;
+      while(Object.prototype.hasOwnProperty.call(allResults,resultName))resultName=file.name+' (entry '+String(duplicate++)+')';
+      allResults[resultName]=results;
+      allResultMetadata[resultName]={name:file.name,size:file.size,lastModified:file.lastModified};
       completedFiles++;
       Object.entries(results).forEach(([algo,val])=>clog(ok('  [+] '+algo.padEnd(8))+cy(val),0));
     }catch(e){await clog(er('[X] Hash failed: '+e.message),0);}
@@ -1142,8 +1152,22 @@ function doVerify(){
   if(!inp||!Object.keys(HR).length){res.style.display='none';return}
   const m=Object.values(HR).some(v=>v===inp);
   res.className='vres '+(m?'ok':'er');
-  res.textContent=m?'Hash matches -- file integrity verified. Evidence unaltered.':'No match found among computed hash values.';
+  res.textContent=m?'The file matches this recorded hash. This comparison alone does not establish when or how the file was collected.':'No match found among computed hash values.';
   res.style.display='block';
+}
+
+function hashReportRows(){
+  return Object.entries(allResults).flatMap(([name,hashes])=>Object.entries(hashes).map(([algorithm,hash])=>[name,allResultMetadata[name]?.size??'',algorithm,hash]));
+}
+function downloadHashReport(){
+  const rows=hashReportRows();if(!rows.length){alert('Generate file hashes first.');return;}
+  LHCGlobal.download(LHCGlobal.csv([['File','Size (bytes)','Algorithm','Hash'],...rows]),'File-integrity-report.csv','text/csv');
+}
+function printHashReport(){
+  const rows=hashReportRows();if(!rows.length){alert('Generate file hashes first.');return;}
+  const esc=LHCGlobal.escape;
+  document.getElementById('cpaper').innerHTML='<h1>File integrity report</h1><p>Report prepared: '+esc(LHCGlobal.date(new Date(),{dateStyle:'long',timeStyle:'short'}))+'</p><p>Hashes computed on this device. No file upload.</p>'+Object.entries(allResults).map(([name,hashes])=>'<section style="margin:24px 0;break-inside:avoid"><h2 style="font-size:17px;overflow-wrap:anywhere">'+esc(name)+'</h2><p>Size: '+esc(allResultMetadata[name]?.size??'Not recorded')+' bytes</p><table style="width:100%;border-collapse:collapse;table-layout:fixed"><tbody>'+Object.entries(hashes).map(([algorithm,hash])=>'<tr><th style="width:20%;text-align:left;padding:8px;border:1px solid #ccc">'+esc(algorithm)+'</th><td style="padding:8px;border:1px solid #ccc;overflow-wrap:anywhere;font:11px monospace">'+esc(hash)+'</td></tr>').join('')+'</tbody></table></section>').join('')+'<p>This report records file fingerprints. It does not establish authorship, collection history or legal admissibility.</p>';
+  document.getElementById('cprev').style.display='block';window.print();
 }
 
 function escapeCertificateText(value){
@@ -1153,22 +1177,7 @@ function gv(id){return escapeCertificateText(document.getElementById(id)?.value.
 function gchk(gid){return[...document.querySelectorAll('#'+gid+' input[type=checkbox]:checked')].map(e=>e.value).join(', ')}
 
 function getJurisdictionDetails() {
-  const sel = document.getElementById('jurisdictionSelect');
-  const val = sel ? sel.value : 'BSA';
-
-  if (val === 'FRE') {
-    return {
-      title: "CERTIFICATE OF AUTHENTICITY OF ELECTRONIC RECORDS",
-      subtitle: "Pursuant to US Federal Rules of Evidence (FRE) Rule 902(13) & 902(14)",
-      statuteNote: "Self-authenticating electronic data generated by a reliable process or system."
-    };
-  } else {
-    return {
-      title: "CERTIFICATE",
-      subtitle: "The Schedule [See section 63(4)(c)] · Bharatiya Sakshya Adhiniyam, 2023",
-      statuteNote: "Certificate under Section 63(4)(c) of the Bharatiya Sakshya Adhiniyam, 2023."
-    };
-  }
+  return {title:"CERTIFICATE",subtitle:"India · The Schedule [See section 63(4)(c)] · Bharatiya Sakshya Adhiniyam, 2023",statuteNote:"India certificate draft. Review the applicable filing and signature requirements."};
 }
 
 function printCert(part){
@@ -1516,7 +1525,7 @@ self.onmessage = function(e) {
     <div class="faq-card">
       <div class="faq-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
       <h3>MD5 Hash vs SHA-256 — Which is accepted in Indian Courts?</h3>
-      <p>Both <strong>MD5 hash</strong> and <strong>SHA-256 hash</strong> are accepted under BSA 2023. Courts increasingly prefer <strong>SHA-256</strong> as it is more secure. Best practice is to include all four algorithms in your hash report.</p>
+      <p><strong>SHA-256</strong> offers stronger collision resistance than <strong>MD5</strong>. Check the requirements that apply to your filing and retain the original evidence and collection records.</p>
     </div>
 
     <div class="faq-card">

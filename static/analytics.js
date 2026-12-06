@@ -15,7 +15,7 @@
     '/bns-lookup': 'bns_lookup', '/law-converter': 'law_converter',
     '/legal-dictionary': 'legal_dictionary', '/women-children-law': 'women_children_law',
     '/dashboard': 'dashboard', '/cases': 'cases', '/billing': 'billing',
-    '/pricing': 'pricing', '/contact': 'contact', '/download': 'download',
+    '/document-draft':'document_draft','/regions':'regions','/pricing': 'pricing', '/contact': 'contact', '/download': 'download',
     '/privacy-policy':'privacy_policy', '/alerts':'alerts', '/profile':'profile', '/legal-qa':'legal_qa',
   };
   const tool = tools[location.pathname] || 'other';
@@ -33,7 +33,7 @@
     result: ['complete', 'partial', 'match', 'mismatch'],
     type: ['Bug / Error', 'Improvement', 'New Feature', 'General'],
     theme: ['light', 'dark'],
-    category: ['all', 'documents', 'evidence', 'research', 'calculators', 'community',
+    category: ['all', 'documents', 'evidence', 'research', 'calculators', 'community', 'practice',
       'criminal', 'civil', 'constitutional', 'procedural', 'latin', 'general'],
     area: ['all', 'criminal', 'civil', 'family', 'tax', 'constitutional', 'labour', 'ipr', 'general'],
     law: ['ipc', 'bns', 'crpc', 'bnss', 'iea', 'bsa'],

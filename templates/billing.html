@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-<script src="/static/analytics.js?v=20261120-tracking"></script>
+<script src="/static/analytics.js?v=20261206-global"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Billing — legalhashchecksum.com</title>
@@ -238,9 +238,11 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tx);min-height:100
 .page-footer-links .sep{color:var(--bd2);font-size:11px;user-select:none}
 .page-footer-copy{font-size:11px;color:var(--tx3)}
 </style>
-<link rel="stylesheet" href="/static/workspace.css">
-<script src="/static/workspace.js" defer></script>
+<link rel="stylesheet" href="/static/workspace.css?v=20261206-global">
+<script src="/static/workspace.js?v=20261206-global" defer></script>
 <link rel="stylesheet" href="/static/ui-icons.css">
+<script src="/static/global.js?v=20261206-global"></script>
+<link rel="stylesheet" href="/static/global.css?v=20261206-global">
 </head>
 <body class="lhc-workspace lhc-billing">
 
@@ -311,9 +313,9 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tx);min-height:100
   <div class="page no-print">
     <div class="workspace-billing-title"><p class="workspace-kicker">PRACTICE FINANCES</p><h1>Billing &amp; Invoices</h1><p>Track time, review balances, and prepare invoices.</p></div>
     <div class="stats">
-      <div class="stat am"><div class="stat-lbl">Billed This Month</div><div class="stat-val am" id="sBilled">₹0</div><div class="stat-sub" id="sEntries">0 entries</div></div>
+      <div class="stat am"><div class="stat-lbl">Work Logged This Month</div><div class="stat-val am" id="sBilled">₹0</div><div class="stat-sub" id="sEntries">0 entries</div></div>
       <div class="stat ok"><div class="stat-lbl">Collected</div><div class="stat-val ok" id="sCollected">₹0</div><div class="stat-sub" id="sInvoicesPaid">0 paid invoices</div></div>
-      <div class="stat ac"><div class="stat-lbl">Hours Billed</div><div class="stat-val ac" id="sHours">0.0h</div><div class="stat-sub" id="sAvgRate">₹0/hr avg</div></div>
+      <div class="stat ac"><div class="stat-lbl">Hours Logged</div><div class="stat-val ac" id="sHours">0.0h</div><div class="stat-sub" id="sAvgRate">₹0/hr avg</div></div>
       <div class="stat er"><div class="stat-lbl">Outstanding</div><div class="stat-val er" id="sOutstanding">₹0</div><div class="stat-sub" id="sUnpaidInv">0 unpaid</div></div>
     </div>
 
@@ -328,6 +330,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tx);min-height:100
         <select id="timerSel" onchange="updateTimerCase()" style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:6px 10px;font-size:12px;color:#fff;font-family:var(--sans);outline:none">
           <option value="">Select case…</option>
         </select>
+        <label for="timer_rate" style="font-size:12px">Hourly rate</label><input id="timer_rate" aria-label="Timer hourly rate" type="number" min="0" step="any" value="0" style="width:100%;padding:7px;border-radius:7px;border:1px solid #bfdbfe">
         <div style="display:flex;gap:8px">
           <button class="tbtn" id="timerStartBtn" onclick="toggleTimer()"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/static/site-icons.svg#play"/></svg> Start</button>
           <button class="tbtn stop" id="timerStopBtn" onclick="stopTimer()" style="display:none"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/static/site-icons.svg#stop"/></svg> Stop &amp; Save</button>
@@ -348,7 +351,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tx);min-height:100
             </div>
             <div class="fr">
               <div class="f"><label>Description</label><input id="me_note" placeholder="Court appearance, drafting, research…"></div>
-              <div class="f"><label>Rate (₹/hr)</label><input type="number" id="me_rate" placeholder="1500" value="1500"></div>
+              <div class="f"><label>Hourly rate</label><input type="number" id="me_rate" placeholder="0" value="0"></div>
             </div>
             <button class="btn btn-p" onclick="logTimeEntry()"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/static/site-icons.svg#plus"/></svg> Log Time Entry</button>
           </div>
@@ -378,12 +381,16 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tx);min-height:100
         <div class="card">
           <div class="card-hd"><div class="card-ttl"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Quick Invoice</div></div>
           <div class="card-body">
-            <div class="f" style="margin-bottom:8px"><label for="qi_case">Case</label><select id="qi_case" onchange="prefillInvoice()"><option value="">All cases (all entries)</option></select></div>
+            <div class="f" style="margin-bottom:8px"><label for="qi_case">Case</label><select id="qi_case" onchange="prefillInvoice()"><option value="">Unassigned work</option></select></div>
+            <div class="f" style="margin-bottom:8px"><label for="qi_currency">Invoice currency</label><select id="qi_currency"></select></div>
             <div class="f" style="margin-bottom:8px"><label>From Date</label><input type="date" id="qi_from"></div>
             <div class="f" style="margin-bottom:8px"><label>To Date</label><input type="date" id="qi_to"></div>
-            <div class="f" style="margin-bottom:8px"><label>Firm Name</label><input id="qi_firm" value="Advocate's Chamber" placeholder="Your firm name"></div>
-            <div class="f" style="margin-bottom:8px"><label>Advocate Name</label><input id="qi_adv" placeholder="Adv. Full Name"></div>
-            <div class="f" style="margin-bottom:12px"><label>Bar Council No.</label><input id="qi_bar" placeholder="BAR/2020/1234"></div>
+            <div class="f" style="margin-bottom:8px"><label>Firm Name</label><input id="qi_firm" value="" placeholder="Your firm name"></div>
+            <div class="f" style="margin-bottom:8px"><label>Professional name</label><input id="qi_adv" placeholder="Full name"></div>
+            <div class="f" style="margin-bottom:12px"><label>Professional registration</label><input id="qi_bar" placeholder="BAR/2020/1234"></div>
+            <div class="fr"><div class="f"><label for="qi_tax_label">Tax label (optional)</label><input id="qi_tax_label" maxlength="60" placeholder="Tax / VAT / GST"></div><div class="f"><label for="qi_tax_rate">Tax rate (%)</label><input id="qi_tax_rate" type="number" min="0" max="100" step="any" value="0"></div></div>
+            <div class="f"><label for="qi_payment">Payment instructions (optional)</label><input id="qi_payment" maxlength="500" placeholder="Your payment instructions"></div>
+            <p class="currency-note">Tax defaults to 0%. Set only the tax that applies to your services. Review local invoice requirements before issuing. Entries already saved to an invoice are excluded.</p>
             <button class="btn btn-p" style="width:100%;justify-content:center" onclick="generateInvoice()"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Generate Invoice</button>
           </div>
         </div>
@@ -395,12 +402,12 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tx);min-height:100
 
         <div class="card">
           <div class="card-hd">
-            <div class="card-ttl"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Trust Account</div>
+            <div class="card-ttl"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Retainer notes</div>
             <div style="font-size:12px;font-weight:700;color:var(--ok)" id="trustBalance">₹0</div>
           </div>
           <div class="card-body">
-            <div class="fr" style="margin-bottom:10px">
-              <div class="f"><label>Amount (₹)</label><input type="number" id="ta_amt" placeholder="10000"></div>
+            <p class="currency-note">Private notes only. This is not regulated client-money accounting or a bank balance.</p><div class="f"><label for="ta_currency">Currency</label><select id="ta_currency"></select></div><div class="fr" style="margin-bottom:10px">
+              <div class="f"><label>Amount</label><input type="number" id="ta_amt" placeholder="10000"></div>
               <div class="f"><label>Type</label><select id="ta_type"><option value="credit">Credit (Retainer In)</option><option value="debit">Debit (Applied to Bill)</option></select></div>
             </div>
             <div class="f" style="margin-bottom:8px"><label>Note</label><input id="ta_note" placeholder="Retainer received from client…"></div>
@@ -429,7 +436,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tx);min-height:100
   <div class="modal">
     <div class="modal-ttl">Log Time Entry <button class="modal-close" onclick="closeTeModal()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
     <div class="fr"><div class="f"><label>Case</label><select id="mtm_case"><option value="">Select…</option></select></div><div class="f"><label>Date</label><input type="date" id="mtm_date"></div></div>
-    <div class="fr"><div class="f"><label>Duration (min)</label><input type="number" id="mtm_mins" placeholder="60"></div><div class="f"><label>Rate (₹/hr)</label><input type="number" id="mtm_rate" value="1500" placeholder="1500"></div></div>
+    <div class="fr"><div class="f"><label>Duration (min)</label><input type="number" id="mtm_mins" placeholder="60"></div><div class="f"><label>Hourly rate</label><input type="number" id="mtm_rate" value="0" placeholder="0"></div></div>
     <div class="f" style="margin-bottom:0"><label>Description</label><input id="mtm_note" placeholder="Work description…"></div>
     <div class="modal-btns"><button class="m-cancel" onclick="closeTeModal()">Cancel</button><button class="m-save" onclick="saveTeModal()">Save Entry</button></div>
   </div>
@@ -446,245 +453,6 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tx);min-height:100
 
 <div id="toast"><span id="toastMsg"></span></div>
 
-<script>
-var CKEY='lhc_cases',TKEY='lhc_time',IKEY='lhc_invoices',TRKEY='lhc_trust',AKEY='lhc_activity';
-var timerSec=0,timerRunning=false,timerIv=null,timerCid=null;
-var currentInvoice=null;
-
-function toggleTheme(){LHCTheme.toggle();updateTIco();}
-function updateTIco(){var d=document.documentElement.getAttribute('data-theme')==='dark';var i=document.getElementById('themeIco');if(i)i.innerHTML=d?'<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>':'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';}
-document.addEventListener('lhctheme', updateTIco);
-updateTIco();
-document.getElementById('me_date').value=new Date().toISOString().split('T')[0];
-
-function openSidebar(){document.getElementById('sidebar').classList.add('open');document.getElementById('sidebarOv').classList.add('open');document.body.style.overflow='hidden';}
-function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarOv').classList.remove('open');document.body.style.overflow='';}
-
-function getCases(){try{return JSON.parse(localStorage.getItem(CKEY)||'[]');}catch{return[];}}
-function getTimes(){try{return JSON.parse(localStorage.getItem(TKEY)||'[]');}catch{return[];}}
-function saveTimes(d){localStorage.setItem(TKEY,JSON.stringify(d));}
-function getInvoices(){try{return JSON.parse(localStorage.getItem(IKEY)||'[]');}catch{return[];}}
-function saveInvoices(d){localStorage.setItem(IKEY,JSON.stringify(d));}
-function getTrust(){try{return JSON.parse(localStorage.getItem(TRKEY)||'[]');}catch{return[];}}
-function saveTrust(d){localStorage.setItem(TRKEY,JSON.stringify(d));}
-function logAct(t,tp){var a=[];try{a=JSON.parse(localStorage.getItem(AKEY)||'[]');}catch{}a.unshift({text:t,type:tp,ts:new Date().toISOString()});localStorage.setItem(AKEY,JSON.stringify(a.slice(0,50)));}
-
-function populateCaseSels(){
-  var cases=getCases();
-  var opts='<option value="">All cases</option>'+cases.map(c=>'<option value="'+c.id+'">'+(c.clientName||'Case')+' ('+c.caseId+')</option>').join('');
-  ['me_case','qi_case','teFilterCase','mtm_case'].forEach(function(id){var el=document.getElementById(id);if(el)el.innerHTML=opts;});
-  var ts=document.getElementById('timerSel');if(ts)ts.innerHTML='<option value="">Select case…</option>'+cases.map(c=>'<option value="'+c.id+'">'+(c.clientName||'Case')+' ('+c.caseId+')</option>').join('');
-}
-
-function updateTimerCase(){var s=document.getElementById('timerSel');timerCid=s.value||null;document.getElementById('timerCaseName').textContent=s.options[s.selectedIndex]?.text||'No case selected';}
-
-function toggleTimer(){
-  if(timerRunning){stopTimer();return;}
-  if(!timerCid){showToast('Select a case first');return;}
-  timerRunning=true;timerSec=0;
-  document.getElementById('timerStartBtn').style.display='none';
-  document.getElementById('timerStopBtn').style.display='';
-  timerIv=setInterval(function(){timerSec++;var h=Math.floor(timerSec/3600),m=Math.floor((timerSec%3600)/60),s=timerSec%60;document.getElementById('timerDisp').textContent=[h,m,s].map(x=>String(x).padStart(2,'0')).join(':');},1000);
-}
-function stopTimer(){
-  if(!timerRunning)return;
-  clearInterval(timerIv);timerRunning=false;
-  document.getElementById('timerStartBtn').style.display='';
-  document.getElementById('timerStopBtn').style.display='none';
-  document.getElementById('timerDisp').textContent='00:00:00';
-  var mins=Math.round(timerSec/60);timerSec=0;
-  if(mins<1){showToast('Under 1 min');return;}
-  var rate=1500;
-  var es=getTimes();var c=getCases().find(x=>x.id==timerCid);
-  es.push({id:Date.now(),caseId:timerCid,caseName:c?c.clientName:'',caseIdStr:c?c.caseId:'',minutes:mins,note:'Timer',date:new Date().toISOString(),amount:Math.round(mins/60*rate),rate});
-  saveTimes(es);logAct('Timer: '+mins+'min','time');showToast('Saved '+mins+' min');updateStats();renderTimeTable();
-}
-
-function logTimeEntry(){
-  var cid=document.getElementById('me_case').value;
-  var mins=parseInt(document.getElementById('me_mins').value);
-  var note=document.getElementById('me_note').value.trim()||'Time entry';
-  var d=document.getElementById('me_date').value;
-  var rate=parseInt(document.getElementById('me_rate').value)||1500;
-  if(!mins||mins<1){showToast('Enter duration');return;}
-  var es=getTimes();var c=getCases().find(x=>x.id==cid);
-  es.push({id:Date.now(),caseId:cid,caseName:c?c.clientName:'General',caseIdStr:c?c.caseId:'',minutes:mins,note,date:d?new Date(d).toISOString():new Date().toISOString(),amount:Math.round(mins/60*rate),rate});
-  saveTimes(es);
-  document.getElementById('me_mins').value='';document.getElementById('me_note').value='';
-  logAct('Logged '+mins+'min','time');showToast('Time logged');updateStats();renderTimeTable();
-}
-
-function renderTimeTable(){
-  var es=getTimes();
-  var filtCid=document.getElementById('teFilterCase').value;
-  if(filtCid)es=es.filter(e=>e.caseId==filtCid);
-  es=es.sort((a,b)=>new Date(b.date)-new Date(a.date));
-  var el=document.getElementById('timeTable');
-  if(!es.length){el.innerHTML='<tr><td colspan="7" style="text-align:center;color:var(--tx3);padding:20px">No time entries yet</td></tr>';return;}
-  el.innerHTML=es.map(function(e){
-    var d=new Date(e.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'2-digit'});
-    return '<tr><td><input type="checkbox" class="entry-cb" value="'+e.id+'"></td><td class="name">'+d+'</td><td>'+(e.caseName||'—')+(e.caseIdStr?' <small style="color:var(--tx3)">#'+e.caseIdStr+'</small>':'')+'</td><td>'+(e.note||'Entry')+'</td><td>'+e.minutes+'m</td><td style="font-weight:700;color:var(--ok)">₹'+(e.amount||0).toLocaleString('en-IN')+'</td><td><button class="btn btn-d" style="padding:3px 8px;font-size:10px" aria-label="Delete time entry" onclick="delEntry('+e.id+')"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/static/site-icons.svg#close"/></svg></button></td></tr>';
-  }).join('');
-}
-function delEntry(id){saveTimes(getTimes().filter(e=>e.id!=id));renderTimeTable();updateStats();showToast('Deleted');}
-function toggleSelAll(checked){document.querySelectorAll('.entry-cb').forEach(cb=>cb.checked=checked);}
-function deleteSelectedEntries(){
-  var ids=Array.from(document.querySelectorAll('.entry-cb:checked')).map(cb=>cb.value);
-  if(!ids.length){showToast('Select entries');return;}
-  if(!confirm('Delete '+ids.length+' entries?'))return;
-  saveTimes(getTimes().filter(e=>!ids.includes(String(e.id))));renderTimeTable();updateStats();showToast(ids.length+' deleted');
-}
-
-function updateStats(){
-  var now=new Date(),m=now.getMonth(),y=now.getFullYear();
-  var es=getTimes();
-  var monthEs=es.filter(e=>{var d=new Date(e.date);return d.getMonth()===m&&d.getFullYear()===y;});
-  var billed=monthEs.reduce((s,e)=>s+(e.amount||0),0);
-  var hrs=es.reduce((s,e)=>s+(e.minutes||0),0)/60;
-  document.getElementById('sBilled').textContent='₹'+billed.toLocaleString('en-IN');
-  document.getElementById('sEntries').textContent=monthEs.length+' entries';
-  document.getElementById('sHours').textContent=hrs.toFixed(1)+'h';
-  var totalAmt=es.reduce((s,e)=>s+(e.amount||0),0);
-  document.getElementById('sAvgRate').textContent=hrs>0?'₹'+Math.round(totalAmt/hrs)+'/hr avg':'';
-  var invs=getInvoices();
-  var paid=invs.filter(i=>i.status==='paid'),unpaid=invs.filter(i=>i.status!=='paid');
-  document.getElementById('sCollected').textContent='₹'+paid.reduce((s,i)=>s+(i.total||0),0).toLocaleString('en-IN');
-  document.getElementById('sInvoicesPaid').textContent=paid.length+' paid invoices';
-  document.getElementById('sOutstanding').textContent='₹'+unpaid.reduce((s,i)=>s+(i.total||0),0).toLocaleString('en-IN');
-  document.getElementById('sUnpaidInv').textContent=unpaid.length+' unpaid';
-  var trust=getTrust();
-  var bal=trust.reduce((s,e)=>s+(e.type==='credit'?e.amount:-(e.amount||0)),0);
-  document.getElementById('trustBalance').textContent='₹'+Math.max(0,bal).toLocaleString('en-IN');
-}
-
-function prefillInvoice(){
-  var today=new Date().toISOString().split('T')[0];
-  var from=new Date(Date.now()-30*86400000).toISOString().split('T')[0];
-  document.getElementById('qi_to').value=today;
-  if(!document.getElementById('qi_from').value)document.getElementById('qi_from').value=from;
-}
-function focusInvoiceForm(){
-  var to=document.getElementById('qi_to');
-  var from=document.getElementById('qi_from');
-  if(!to.value)to.value=new Date().toISOString().split('T')[0];
-  if(!from.value)from.value=new Date(Date.now()-30*86400000).toISOString().split('T')[0];
-  var field=document.getElementById('qi_case');
-  field.scrollIntoView({block:'center'});
-  field.focus({preventScroll:true});
-}
-function generateInvoice(){
-  var cid=document.getElementById('qi_case').value;
-  var fromD=document.getElementById('qi_from').value;
-  var toD=document.getElementById('qi_to').value;
-  var firm=document.getElementById('qi_firm').value.trim()||"Advocate's Chamber";
-  var adv=document.getElementById('qi_adv').value.trim()||'Advocate';
-  var bar=document.getElementById('qi_bar').value.trim();
-  var es=getTimes();
-  if(cid)es=es.filter(e=>e.caseId==cid);
-  if(fromD)es=es.filter(e=>new Date(e.date)>=new Date(fromD));
-  if(toD)es=es.filter(e=>new Date(e.date)<=new Date(toD+'T23:59:59'));
-  es=es.sort((a,b)=>new Date(a.date)-new Date(b.date));
-  if(!es.length){showToast('No time entries in this range');return;}
-  var subtotal=es.reduce((s,e)=>s+(e.amount||0),0);
-  var gst=Math.round(subtotal*0.18);
-  var total=subtotal+gst;
-  var c=cid?getCases().find(x=>x.id==cid):null;
-  var invNo='INV-'+(getInvoices().length+1).toString().padStart(4,'0');
-  var today=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
-  var rows=es.map(function(e){
-    var d=new Date(e.date).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
-    var hrs=(e.minutes/60).toFixed(2);
-    return '<tr><td>'+d+'</td><td>'+(e.note||'Legal services')+'</td><td>'+hrs+'h</td><td>₹'+(e.rate||1500).toLocaleString('en-IN')+'/hr</td><td>₹'+(e.amount||0).toLocaleString('en-IN')+'</td></tr>';
-  }).join('');
-  var html='<div class="inv-hd">'
-    +'<div><div class="inv-firm">'+firm+'</div>'
-    +'<div class="inv-sub">'+adv+(bar?' · Bar No. '+bar:'')+'</div>'
-    +'<div class="inv-sub" style="margin-top:4px">legalhashchecksum.com</div></div>'
-    +'<div class="inv-meta"><div class="inv-no">'+invNo+'</div><div class="inv-date">Date: '+today+'</div>'
-    +(fromD&&toD?'<div class="inv-date">Period: '+new Date(fromD).toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' – '+new Date(toD).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+'</div>':'')
-    +'</div></div>'
-    +'<div class="inv-parties"><div><div class="inv-party-lbl">Bill To</div><div class="inv-party-name">'+(c?c.clientName:'Client')+'</div>'+(c&&c.phone?'<div class="inv-party-detail">'+c.phone+'</div>':'')+(c&&c.address?'<div class="inv-party-detail">'+c.address+'</div>':'')+'</div>'
-    +'<div><div class="inv-party-lbl">Matter</div><div class="inv-party-name">'+(c?c.title||c.caseId:'General Legal Services')+'</div>'+(c&&c.court?'<div class="inv-party-detail">'+c.court+'</div>':'')+'</div></div>'
-    +'<table class="inv-tbl"><thead><tr><th>Date</th><th>Description</th><th>Hours</th><th>Rate</th><th>Amount</th></tr></thead><tbody>'+rows+'</tbody></table>'
-    +'<div class="inv-total-section"><div class="inv-totals">'
-    +'<div class="inv-total-row"><span>Sub-total</span><span>₹'+subtotal.toLocaleString('en-IN')+'</span></div>'
-    +'<div class="inv-total-row"><span>GST @ 18%</span><span>₹'+gst.toLocaleString('en-IN')+'</span></div>'
-    +'<div class="inv-total-row grand"><span>TOTAL DUE</span><span>₹'+total.toLocaleString('en-IN')+'</span></div>'
-    +'</div></div>'
-    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px;padding-top:16px;border-top:1px solid #e5e7eb">'
-    +'<div><div style="font-size:11px;font-weight:700;color:#888;text-transform:uppercase;margin-bottom:5px">Payment Details</div>'
-    +'<div style="font-size:12px;color:#555">Bank transfer / UPI accepted</div>'
-    +'<div style="font-size:11px;color:#888;margin-top:3px">Please pay within 30 days</div></div>'
-    +'<div class="inv-seal"><div class="inv-sign"><div class="inv-sign-line"></div><div class="inv-sign-lbl">'+adv+'</div><div class="inv-sign-lbl" style="font-weight:400;color:#888">Authorised Signatory</div></div></div></div>'
-    +'<div class="inv-footer">This is a computer-generated invoice. | legalhashchecksum.com</div>';
-  document.getElementById('invPaper').innerHTML=html;
-  window.gaEvent?.('invoice_prepared');
-  document.getElementById('invoiceSection').style.display='block';
-  document.body.classList.add('invoice-preview-open');
-  document.querySelector('.page').style.display='none';
-  currentInvoice={invNo,firm,adv,total,subtotal,gst,clientName:c?c.clientName:'Client',caseId:c?c.caseId:'',date:new Date().toISOString(),status:'unpaid',entryCount:es.length};
-  document.getElementById('invPaper').scrollIntoView({behavior:'smooth'});
-}
-function hideInvoice(){document.body.classList.remove('invoice-preview-open');document.getElementById('invoiceSection').style.display='none';document.querySelector('.page').style.display='block';currentInvoice=null;}
-function saveInvoiceToPast(){
-  if(!currentInvoice){showToast('Generate invoice first');return;}
-  var invs=getInvoices();invs.unshift(currentInvoice);saveInvoices(invs);
-  logAct('Invoice '+currentInvoice.invNo+' saved','invoice');
-  renderPastInvoices();updateStats();hideInvoice();showToast('Invoice saved: '+currentInvoice.invNo);currentInvoice=null;
-}
-function printInvoice(){window.print();}
-function renderPastInvoices(){
-  var invs=getInvoices().slice(0,10);var el=document.getElementById('pastInvoicesList');
-  if(!invs.length){el.innerHTML='<div style="padding:16px;text-align:center;color:var(--tx3);font-size:13px">No invoices saved yet</div>';return;}
-  el.innerHTML='<table class="tbl" style="font-size:12px"><thead><tr><th>Invoice</th><th>Client</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody>'
-    +invs.map(function(inv,idx){
-      var sb=inv.status==='paid'?'sb-paid':inv.status==='partial'?'sb-partial':'sb-unpaid';
-      return '<tr><td class="name">'+inv.invNo+'</td><td>'+inv.clientName+'</td><td style="font-weight:700">₹'+(inv.total||0).toLocaleString('en-IN')+'</td><td><span class="sb '+sb+'">'+inv.status+'</span></td><td><button class="btn" style="padding:3px 8px;font-size:10px" onclick="markPaid('+idx+')">Paid</button></td></tr>';
-    }).join('')+'</tbody></table>';
-}
-function markPaid(idx){var invs=getInvoices();invs[idx].status='paid';saveInvoices(invs);renderPastInvoices();updateStats();showToast('Marked as paid');}
-function exportInvoices(){
-  var invs=getInvoices();
-  var csv='Invoice,Client,Case,Date,Total,Status\n'+invs.map(i=>[i.invNo,i.clientName,i.caseId,new Date(i.date).toLocaleDateString('en-IN'),i.total,i.status].map(v=>(v||'').toString().replace(/,/g,' ')).join(',')).join('\n');
-  var a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download='Invoices.csv';a.click();showToast('Exported');
-}
-
-function addTrustEntry(){
-  var amt=parseFloat(document.getElementById('ta_amt').value);var type=document.getElementById('ta_type').value;var note=document.getElementById('ta_note').value.trim();
-  if(!amt||amt<=0){showToast('Enter valid amount');return;}
-  var tr=getTrust();tr.push({id:Date.now(),amount:amt,type,note,date:new Date().toISOString()});saveTrust(tr);
-  document.getElementById('ta_amt').value='';document.getElementById('ta_note').value='';
-  updateStats();renderTrustLedger();showToast('Trust entry added');
-}
-function renderTrustLedger(){
-  var tr=getTrust().slice().reverse().slice(0,8);var el=document.getElementById('trustLedger');
-  if(!tr.length){el.innerHTML='<div style="text-align:center;padding:12px;color:var(--tx3);font-size:12px">No entries</div>';return;}
-  el.innerHTML='<div style="border-top:1px solid var(--bd);padding-top:10px">'+tr.map(function(e){
-    var d=new Date(e.date).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
-    return '<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd);font-size:12px">'
-      +'<span style="flex:1;color:var(--tx2)">'+(e.note||'Entry')+'</span>'
-      +'<span style="color:var(--tx3)">'+d+'</span>'
-      +'<span style="font-weight:700;color:'+(e.type==='credit'?'var(--ok)':'var(--er)')+';">'+(e.type==='credit'?'+':'-')+'₹'+e.amount.toLocaleString('en-IN')+'</span>'
-      +'</div>';
-  }).join('')+'</div>';
-}
-
-function closeTeModal(){document.getElementById('teModal').classList.remove('open');}
-function saveTeModal(){
-  var cid=document.getElementById('mtm_case').value;
-  var mins=parseInt(document.getElementById('mtm_mins').value);
-  var rate=parseInt(document.getElementById('mtm_rate').value)||1500;
-  var note=document.getElementById('mtm_note').value.trim()||'Time entry';
-  var d=document.getElementById('mtm_date').value;
-  if(!mins||mins<1){showToast('Enter duration');return;}
-  var es=getTimes();var c=getCases().find(x=>x.id==cid);
-  es.push({id:Date.now(),caseId:cid,caseName:c?c.clientName:'',caseIdStr:c?c.caseId:'',minutes:mins,note,date:d?new Date(d).toISOString():new Date().toISOString(),amount:Math.round(mins/60*rate),rate});
-  saveTimes(es);closeTeModal();showToast('Entry logged');updateStats();renderTimeTable();
-}
-
-function showToast(msg){var t=document.getElementById('toast');document.getElementById('toastMsg').textContent=msg;t.style.transform='translateX(-50%) translateY(0)';t.style.opacity='1';setTimeout(()=>{t.style.transform='translateX(-50%) translateY(80px)';t.style.opacity='0';},3000);}
-
-prefillInvoice();populateCaseSels();updateStats();renderTimeTable();renderPastInvoices();renderTrustLedger();
-</script>
+<script src="/static/billing.js?v=20261206-global"></script>
 </body>
 </html>

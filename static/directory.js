@@ -12,10 +12,14 @@ const cards = [...document.querySelectorAll('.directory-card')].map(card => ({
 const empty = document.querySelector('#directory-empty');
 const dialog = document.querySelector('#feedback-dialog');
 let category = 'all';
+const regionSelect = document.querySelector('#tool-region');
+let region = 'all';
 
 function readFilters() {
   const params = new URLSearchParams(location.search);
   const initial = params.get('category');
+  region = ['global','india'].includes(params.get('region')) ? params.get('region') : 'all';
+  regionSelect.value = region;
   category = buttons.some(button => button.dataset.filter === initial) ? initial : 'all';
   query.value = (params.get('q') || '').slice(0, 120);
 }
@@ -25,7 +29,7 @@ function renderFilters(sync = true) {
   const terms = search.split(/\s+/).filter(Boolean);
   let count = 0;
   cards.forEach(({card, terms: searchable}) => {
-    const show = (category === 'all' || card.dataset.category === category) && terms.every(term => searchable.includes(term));
+    const show = (region === 'all' || card.dataset.region === region) && (category === 'all' || card.dataset.category === category) && terms.every(term => searchable.includes(term));
     card.hidden = !show;
     if (show) count++;
   });
@@ -39,6 +43,7 @@ function renderFilters(sync = true) {
     const next = new URL(location.href);
     if (category === 'all') next.searchParams.delete('category');
     else next.searchParams.set('category', category);
+    if (region === 'all') next.searchParams.delete('region'); else next.searchParams.set('region',region);
     next.searchParams.delete('q');
     if (next.href !== location.href) history.replaceState(null, '', next);
   }
@@ -49,6 +54,7 @@ directorySearch.hidden = false;
 filters.hidden = false;
 readFilters();
 renderFilters();
+regionSelect.addEventListener('change', () => { region=regionSelect.value; renderFilters(); });
 let searchTimer;
 query.addEventListener('input', () => {
   renderFilters();
@@ -59,7 +65,7 @@ query.addEventListener('input', () => {
 });
 cards.forEach(({card}) => card.addEventListener('click', () => {
   window.gaEvent?.('tool_open',{destination:{
-    '/hash':'hash_checksum','/verify':'verify','/vakalatnama':'vakalatnama','/legal-qa':'legal_qa',
+    '/document-draft':'document_draft','/cases':'cases','/billing':'billing','/hash':'hash_checksum','/verify':'verify','/vakalatnama':'vakalatnama','/legal-qa':'legal_qa',
     '/bail-bond':'bail_bond','/memo-appearance':'memo_appearance',
     '/legal-notice':'legal_notice','/legal-notice-custom':'legal_notice_custom',
     '/judgments':'judgments','/law-converter':'law_converter',
@@ -76,7 +82,7 @@ buttons.forEach(button => {
   });
 });
 document.querySelector('#reset-tools').addEventListener('click', () => {
-  category = 'all';
+  category = 'all'; region = 'all'; regionSelect.value = 'all';
   query.value = '';
   renderFilters();
   query.focus();

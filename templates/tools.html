@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en-IN">
+<html lang="en">
 <head>
-<script src="/static/analytics.js?v=20261120-tracking"></script>
+<script src="/static/analytics.js?v=20261206-global"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Free Legal Tools for Indian Advocates | Legal Hash Checksum</title>
+  <title>Legal Tools for Global and Indian Practice | Legal Hash Checksum</title>
   <meta name="description" content="Find free tools for evidence hashing, legal document drafting, judgment research, court fees and limitation periods.">
   <meta property="og:title" content="Free Legal Tools | Legal Hash Checksum">
   <meta property="og:description" content="Find evidence, drafting, research and calculator tools for everyday legal work.">
@@ -13,12 +13,14 @@
   <meta name="theme-color" content="#1D4ED8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/static/site.css">
-  <link rel="stylesheet" href="/static/directory.css">
+  <link rel="stylesheet" href="/static/site.css?v=20261206-global">
+  <link rel="stylesheet" href="/static/directory.css?v=20261206-global">
   <script src="/static/lhc-core.js?v=20261120-tracking" defer></script>
-  <script src="/static/site.js" defer></script>
-  <script src="/static/directory.js?v=20261120-tracking" defer></script>
+  <script src="/static/site.js?v=20261206-global" defer></script>
+  <script src="/static/directory.js?v=20261206-global" defer></script>
 
+<script src="/static/global.js?v=20261206-global"></script>
+<link rel="stylesheet" href="/static/global.css?v=20261206-global">
 </head>
 <body class="lhc-site">
   <!-- site-header -->
@@ -28,126 +30,144 @@
         <div class="directory-intro">
           <p class="site-kicker"><span></span> THE TOOL LIBRARY</p>
           <h1 id="directory-title">Find the right legal tool.</h1>
-          <p>Search evidence, documents, research, and calculators in one place.</p>
+          <p>Worldwide evidence and workspace tools, with Indian forms and research clearly marked.</p>
         </div>
         <div class="directory-search" id="directory-search" hidden>
           <label class="visually-hidden" for="tool-query">Search legal tools</label>
           <svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#search"/></svg>
-          <input id="tool-query" type="search" placeholder="Try bail bond, BNS, or file hash" autocomplete="off">
+          <input id="tool-query" type="search" placeholder="Try file hash, invoice, document, or BNS" autocomplete="off">
           <button type="button" id="clear-query" aria-label="Clear search" hidden><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#close"/></svg></button>
           <kbd aria-hidden="true">/</kbd>
         </div>
       </div>
     </section>
     <section class="directory-content site-container" aria-labelledby="results-heading">
+      <div class="region-library"><label for="tool-region">Regional collection</label><select id="tool-region"><option value="all">All regions</option><option value="global">Worldwide tools</option><option value="india">India collection</option></select><a href="/regions">What is available in my region?</a></div>
       <div class="directory-filters" role="group" aria-label="Tool category" hidden>
         <button type="button" data-filter="all" aria-pressed="true">All tools</button>
 <button type="button" data-filter="evidence" aria-pressed="false">Evidence</button>
 <button type="button" data-filter="documents" aria-pressed="false">Documents</button>
 <button type="button" data-filter="research" aria-pressed="false">Research</button>
 <button type="button" data-filter="calculators" aria-pressed="false">Calculators</button>
+<button type="button" data-filter="practice" aria-pressed="false">Practice</button>
 <button type="button" data-filter="community" aria-pressed="false">Community</button>
       </div>
       <div class="directory-heading">
         <h2 id="results-heading">All tools</h2>
-        <p id="result-count" role="status">16 tools</p>
+        <p id="result-count" role="status">19 tools</p>
       </div>
-      <div class="directory-grid" id="directory-grid">
-                  <a class="directory-card" href="/hash" data-category="evidence" data-keywords="checksum fingerprint sha sha256 md5 bsa evidence upload">
-            <div class="directory-card-top"><span class="directory-icon evidence"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#hash"/></svg></span><span class="tool-badge">Featured</span><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#external"/></svg></div>
+      <div class="directory-grid" id="directory-grid"><a class="directory-card" href="/document-draft" data-region="global" data-category="documents" data-keywords="global worldwide currency jurisdiction matter invoice draft letter"><div class="directory-card-top"><span class="directory-icon"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#file"/></svg></span></div><p class="directory-category">Documents</p><h3>General Document Editor</h3><p class="directory-description">Write a letter, matter note or cover sheet. Preview and print a PDF without uploading your text.</p><span class="tool-region">Worldwide</span></a><a class="directory-card" href="/cases" data-region="global" data-category="practice" data-keywords="global worldwide currency jurisdiction matter invoice draft letter"><div class="directory-card-top"><span class="directory-icon"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#briefcase"/></svg></span></div><p class="directory-category">Practice</p><h3>Matter Workspace</h3><p class="directory-description">Keep client details, jurisdiction, notes and hearing dates together in this browser.</p><span class="tool-region">Worldwide</span></a><a class="directory-card" href="/billing" data-region="global" data-category="practice" data-keywords="global worldwide currency jurisdiction matter invoice draft letter"><div class="directory-card-top"><span class="directory-icon"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#clock"/></svg></span></div><p class="directory-category">Practice</p><h3>Time &amp; Invoices</h3><p class="directory-description">Log work and prepare invoices in your chosen currency, with optional tax and separate currency totals.</p><span class="tool-region">Worldwide</span></a>
+                  <a class="directory-card" href="/hash" data-region="global" data-category="evidence" data-keywords="checksum fingerprint sha sha256 md5 bsa evidence upload">
+            <div class="directory-card-top"><span class="directory-icon evidence"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#hash"/></svg></span><span class="tool-badge">Featured</span></div>
             <p class="directory-category">Evidence</p>
             <h3>File Hash Generator</h3>
-            <p class="directory-description">Generate SHA-256 and other file hashes in your browser. Prepare BSA §63 certificate drafts.</p>
+            <p class="directory-description">Generate SHA-256 and other file hashes on your device. India’s BSA certificate drafts are also available.</p>
+            <span class="tool-region">Worldwide</span>
           </a>
-          <a class="directory-card" href="/judgments" data-category="research" data-keywords="judgments case law supreme court high court headnotes search">
-            <div class="directory-card-top"><span class="directory-icon research"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#book"/></svg></span><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#external"/></svg></div>
+          <a class="directory-card" href="/judgments" data-region="india" data-category="research" data-keywords="judgments case law supreme court high court headnotes search">
+            <div class="directory-card-top"><span class="directory-icon research"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#book"/></svg></span></div>
             <p class="directory-category">Research</p>
             <h3>Judgment Digest</h3>
-            <p class="directory-description">Search Supreme Court and High Court decisions by court, year, or practice area.</p>
+            <p class="directory-description">Search Indian Supreme Court and High Court decisions by court, year, or practice area.</p>
+            <span class="tool-region">India</span>
           </a>
-          <a class="directory-card" href="/vakalatnama" data-category="documents" data-keywords="vakalat vakalatnama civil criminal court appearance authorisation">
-            <div class="directory-card-top"><span class="directory-icon documents"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#file"/></svg></span><span class="tool-badge">Featured</span><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#external"/></svg></div>
+          <a class="directory-card" href="/vakalatnama" data-region="india" data-category="documents" data-keywords="vakalat vakalatnama civil criminal court appearance authorisation">
+            <div class="directory-card-top"><span class="directory-icon documents"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#file"/></svg></span><span class="tool-badge">Featured</span></div>
             <p class="directory-category">Documents</p>
             <h3>Vakalatnama Generator</h3>
             <p class="directory-description">Fill in advocate and party details, preview the document, then print or save it.</p>
+            <span class="tool-region">India</span>
           </a>
-          <a class="directory-card" href="/verify" data-category="evidence" data-keywords="compare verify digital evidence checksum sha256 integrity">
-            <div class="directory-card-top"><span class="directory-icon evidence"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#shield"/></svg></span><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#external"/></svg></div>
+          <a class="directory-card" href="/verify" data-region="global" data-category="evidence" data-keywords="compare verify digital evidence checksum sha256 integrity">
+            <div class="directory-card-top"><span class="directory-icon evidence"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#shield"/></svg></span></div>
             <p class="directory-category">Evidence</p>
             <h3>Hash Verification</h3>
             <p class="directory-description">Compare a local file with a recorded hash to check whether it matches.</p>
+            <span class="tool-region">Worldwide</span>
           </a>
-          <a class="directory-card" href="/bail-bond" data-category="documents" data-keywords="bail bond surety affidavit form 45 bnss crpc custody">
-            <div class="directory-card-top"><span class="directory-icon documents"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#file"/></svg></span><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#external"/></svg></div>
+          <a class="directory-card" href="/bail-bond" data-region="india" data-category="documents" data-keywords="bail bond surety affidavit form 45 bnss crpc custody">
+            <div class="directory-card-top"><span class="directory-icon documents"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#file"/></svg></span></div>
             <p class="directory-category">Documents</p>
             <h3>Bail Bond · Form 45</h3>
             <p class="directory-description">Prepare bail, surety, and affidavit drafts with a live preview.</p>
+            <span class="tool-region">India</span>
           </a>
-          <a class="directory-card" href="/limitation-calculator" data-category="calculators" data-keywords="limitation deadline time days filing date appeal revision">
-            <div class="directory-card-top"><span class="directory-icon calculators"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#clock"/></svg></span><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#external"/></svg></div>
+          <a class="directory-card" href="/limitation-calculator" data-region="india" data-category="calculators" data-keywords="limitation deadline time days filing date appeal revision">
+            <div class="directory-card-top"><span class="directory-icon calculators"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#clock"/></svg></span></div>
             <p class="directory-category">Calculators</p>
             <h3>Limitation Calculator</h3>
             <p class="directory-description">Work out a filing date from a selected limitation period and start date.</p>
+            <span class="tool-region">India</span>
           </a>
-          <a class="directory-card" href="/memo-appearance" data-category="documents" data-keywords="memo appearance court advocate">
-            <div class="directory-card-top"><span class="directory-icon documents"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#file"/></svg></span><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#external"/></svg></div>
+          <a class="directory-card" href="/memo-appearance" data-region="india" data-category="documents" data-keywords="memo appearance court advocate">
+            <div class="directory-card-top"><span class="directory-icon documents"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#file"/></svg></span></div>
             <p class="directory-category">Documents</p>
             <h3>Memo of Appearance</h3>
             <p class="directory-description">Prepare a memorandum of appearance with advocate and party details.</p>
+            <span class="tool-region">India</span>
           </a>
-          <a class="directory-card" href="/legal-notice" data-category="documents" data-keywords="notice cheque bounce demand property consumer ni 138 recovery">
-            <div class="directory-card-top"><span class="directory-icon documents"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#file"/></svg></span><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#external"/></svg></div>
+          <a class="directory-card" href="/legal-notice" data-region="india" data-category="documents" data-keywords="notice cheque bounce demand property consumer ni 138 recovery">
+            <div class="directory-card-top"><span class="directory-icon documents"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#file"/></svg></span></div>
             <p class="directory-category">Documents</p>
             <h3>Legal Notice Generator</h3>
             <p class="directory-description">Draft notices for matters such as cheque bounce, consumer disputes, and money recovery.</p>
+            <span class="tool-region">India</span>
           </a>
-          <a class="directory-card" href="/bns-lookup" data-category="research" data-keywords="bns ipc criminal code sections 420 302 376 bnss punishment">
-            <div class="directory-card-top"><span class="directory-icon research"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#book"/></svg></span><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#external"/></svg></div>
+          <a class="directory-card" href="/bns-lookup" data-region="india" data-category="research" data-keywords="bns ipc criminal code sections 420 302 376 bnss punishment">
+            <div class="directory-card-top"><span class="directory-icon research"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#book"/></svg></span></div>
             <p class="directory-category">Research</p>
             <h3>BNS / IPC Section Lookup</h3>
             <p class="directory-description">Look up BNS and IPC sections and see the mapping between them.</p>
+            <span class="tool-region">India</span>
           </a>
-          <a class="directory-card" href="/court-fee" data-category="calculators" data-keywords="fee fees calculator court ad valorem state civil rupee">
-            <div class="directory-card-top"><span class="directory-icon calculators"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#calculator"/></svg></span><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#external"/></svg></div>
+          <a class="directory-card" href="/court-fee" data-region="india" data-category="calculators" data-keywords="fee fees calculator court ad valorem state civil rupee">
+            <div class="directory-card-top"><span class="directory-icon calculators"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#calculator"/></svg></span></div>
             <p class="directory-category">Calculators</p>
             <h3>Court Fee Calculator</h3>
             <p class="directory-description">Estimate court fees for common civil suit categories using the available state schedules.</p>
+            <span class="tool-region">India</span>
           </a>
-          <a class="directory-card" href="/law-converter" data-category="research" data-keywords="law mapping ipc bns crpc bnss iea bsa old new convert">
-            <div class="directory-card-top"><span class="directory-icon research"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#swap"/></svg></span><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#external"/></svg></div>
+          <a class="directory-card" href="/law-converter" data-region="india" data-category="research" data-keywords="law mapping ipc bns crpc bnss iea bsa old new convert">
+            <div class="directory-card-top"><span class="directory-icon research"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#swap"/></svg></span></div>
             <p class="directory-category">Research</p>
             <h3>Old to New Law Converter</h3>
             <p class="directory-description">Find corresponding sections across the IPC, CrPC, Evidence Act, and newer codes.</p>
+            <span class="tool-region">India</span>
           </a>
-          <a class="directory-card" href="/legal-qa" data-category="community" data-keywords="qa community question answer advocate help">
-            <div class="directory-card-top"><span class="directory-icon community"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#message"/></svg></span><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#external"/></svg></div>
+          <a class="directory-card" href="/legal-qa" data-region="india" data-category="community" data-keywords="qa community question answer advocate help">
+            <div class="directory-card-top"><span class="directory-icon community"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#message"/></svg></span></div>
             <p class="directory-category">Community</p>
             <h3>Legal Q&amp;A</h3>
             <p class="directory-description">Browse community questions or submit a question for moderation.</p>
+            <span class="tool-region">India</span>
           </a>
-          <a class="directory-card" href="/legal-dictionary" data-category="research" data-keywords="glossary legal dictionary definitions latin maxims terms">
-            <div class="directory-card-top"><span class="directory-icon research"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#book"/></svg></span><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#external"/></svg></div>
+          <a class="directory-card" href="/legal-dictionary" data-region="india" data-category="research" data-keywords="glossary legal dictionary definitions latin maxims terms">
+            <div class="directory-card-top"><span class="directory-icon research"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#book"/></svg></span></div>
             <p class="directory-category">Research</p>
             <h3>Legal Dictionary</h3>
             <p class="directory-description">Find plain-language explanations of legal terms, Latin maxims, and phrases.</p>
+            <span class="tool-region">India</span>
           </a>
-          <a class="directory-card" href="/stamp-generator" data-category="documents" data-keywords="advocate rubber stamp png image seal">
-            <div class="directory-card-top"><span class="directory-icon documents"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#stamp"/></svg></span><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#external"/></svg></div>
+          <a class="directory-card" href="/stamp-generator" data-region="india" data-category="documents" data-keywords="advocate rubber stamp png image seal">
+            <div class="directory-card-top"><span class="directory-icon documents"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#stamp"/></svg></span></div>
             <p class="directory-category">Documents</p>
             <h3>Advocate Stamp Generator</h3>
             <p class="directory-description">Create a custom advocate stamp and export it as a transparent PNG.</p>
+            <span class="tool-region">India</span>
           </a>
-          <a class="directory-card" href="/women-children-law" data-category="research" data-keywords="women children offences bns chapter v sections help support">
-            <div class="directory-card-top"><span class="directory-icon research"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#book"/></svg></span><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#external"/></svg></div>
+          <a class="directory-card" href="/women-children-law" data-region="india" data-category="research" data-keywords="women children offences bns chapter v sections help support">
+            <div class="directory-card-top"><span class="directory-icon research"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#book"/></svg></span></div>
             <p class="directory-category">Research</p>
             <h3>Offences Against Women &amp; Children</h3>
             <p class="directory-description">Browse the relevant BNS chapter and find support resources.</p>
+            <span class="tool-region">India</span>
           </a>
-          <a class="directory-card" href="/legal-notice-custom" data-category="documents" data-keywords="custom legal notice letter freeform draft document">
-            <div class="directory-card-top"><span class="directory-icon documents"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#file"/></svg></span><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#external"/></svg></div>
+          <a class="directory-card" href="/legal-notice-custom" data-region="india" data-category="documents" data-keywords="custom legal notice letter freeform draft document">
+            <div class="directory-card-top"><span class="directory-icon documents"><svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#file"/></svg></span></div>
             <p class="directory-category">Documents</p>
             <h3>Custom Legal Notice</h3>
             <p class="directory-description">Start with a flexible notice template for a matter that needs a custom format.</p>
+            <span class="tool-region">India</span>
           </a>
       </div>
       <div class="directory-empty" id="directory-empty" hidden>
@@ -157,7 +177,7 @@
       </div>
       <aside class="directory-feedback" aria-label="Tool library feedback">
         <div><strong>What tool would make your work easier?</strong><p>Tell us what’s missing from the library.</p></div>
-        <button class="site-button site-button-outline" id="feedback-open" type="button" hidden>Send feedback <svg class="site-icon" aria-hidden="true"><use href="/static/site-icons.svg#arrow"/></svg></button>
+        <button class="site-button site-button-outline" id="feedback-open" type="button" hidden>Send feedback </button>
         <noscript><a href="/contact">Contact support</a></noscript>
       </aside>
     </section>

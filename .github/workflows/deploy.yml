@@ -19,11 +19,53 @@ jobs:
         run: pip install -r requirements.txt
       - name: Application startup check
         run: python3 -m py_compile main.py && python3 -c 'import main'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Regional and currency regression checks
+        run: node --test tests/global.test.cjs
+
+  browser:
+    name: Browser and PDF regression checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependencies
+        run: |
+          pip install -r requirements.txt -r requirements-test.txt
+          python -m playwright install --with-deps chromium
+      - name: Start synthetic local preview
+        run: |
+          python -c 'import main,uvicorn; main.RATE_LIMIT=10000; uvicorn.run(main.app,host="127.0.0.1",port=18510,log_level="warning")' > /tmp/lhc-browser.log 2>&1 &
+          python - <<'PY'
+          import time, urllib.request
+          for attempt in range(30):
+              try:
+                  urllib.request.urlopen('http://127.0.0.1:18510/', timeout=2)
+                  break
+              except OSError:
+                  time.sleep(0.5)
+          else:
+              raise SystemExit('Local preview did not become ready')
+          PY
+      - name: Global workspace and PDF checks
+        run: python tests/global_smoke.py --output-dir tests/output/global-preview
+      - name: Indian form PDF regression checks
+        run: python tests/print_smoke.py --base-url http://127.0.0.1:18510 --output-dir tests/output/india-print-regression
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: synthetic-browser-and-pdf-checks
+          path: tests/output/
+          retention-days: 7
 
   deploy:
     name: Deploy to VPS
     runs-on: ubuntu-latest
-    needs: test
+    needs: [test, browser]
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     steps:
       - uses: actions/checkout@v4

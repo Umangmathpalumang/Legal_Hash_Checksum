@@ -171,8 +171,17 @@ async def tools():
 
 @app.get("/profile", response_class=HTMLResponse)
 async def get_profile():
-    with open(BASE_DIR / "templates/profile.html", "r", encoding="utf-8") as f:
-        return f.read()
+    return public_page("profile.html")
+
+@app.get("/regions", response_class=HTMLResponse)
+async def regions():
+    return public_page("regions.html")
+
+
+@app.get("/document-draft", response_class=HTMLResponse)
+async def document_draft():
+    return public_page("document-draft.html")
+
 
 @app.get("/vakalatnama", response_class=HTMLResponse)
 async def vakalatnama(request: Request):
