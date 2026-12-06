@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-<script src="/static/analytics.js?v=20261120-tracking"></script>
+<script src="/static/analytics.js?v=20261206-global"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cases — legalhashchecksum.com</title>
@@ -249,9 +249,11 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tx);font-size:14px
 .page-footer-links .sep{color:var(--bd2);font-size:11px;user-select:none}
 .page-footer-copy{font-size:11px;color:var(--tx3)}
 </style>
-<link rel="stylesheet" href="/static/workspace.css">
-<script src="/static/workspace.js" defer></script>
+<link rel="stylesheet" href="/static/workspace.css?v=20261206-global">
+<script src="/static/workspace.js?v=20261206-global" defer></script>
 <link rel="stylesheet" href="/static/ui-icons.css">
+<script src="/static/global.js?v=20261206-global"></script>
+<link rel="stylesheet" href="/static/global.css?v=20261206-global">
 </head>
 <body class="lhc-workspace lhc-cases">
 
@@ -324,7 +326,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tx);font-size:14px
   </header>
 
   <!-- SPLIT PANE -->
-  <div class="main-wrap">
+  <div class="main-wrap case-layout">
     <div class="list-col">
       <div class="cl-hd">
         <div class="cl-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="listQ" aria-label="Filter cases" placeholder="Filter cases…" oninput="renderList()"></div>
@@ -363,16 +365,17 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tx);font-size:14px
   <div class="modal">
     <div class="modal-ttl"><span id="mTitle">New Case</span><button class="modal-close" onclick="closeModal()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
     <div class="fr"><div class="f"><label>Client Name *</label><input id="f_cn" placeholder="Full name"></div><div class="f"><label>Case ID</label><input id="f_cid" placeholder="C001 (auto)"></div></div>
+    <div class="fr"><div class="f"><label for="f_country">Country / territory</label><select id="f_country"></select></div><div class="f"><label for="f_currency">Matter currency</label><select id="f_currency"></select></div></div><div class="fr"><div class="f"><label for="f_jurisdiction">Jurisdiction</label><input id="f_jurisdiction" maxlength="120" placeholder="State, province or legal jurisdiction"></div><div class="f"><label for="f_rate">Hourly rate (matter currency)</label><input id="f_rate" type="number" min="0" step="any" value="0"></div></div><p class="currency-note">Currency is fixed after saving a matter. Create another matter to bill in a different currency.</p>
     <div class="f" style="margin-bottom:10px"><label>Case Title</label><input id="f_ct" placeholder="e.g. Client v. Respondent"></div>
     <div class="fr">
-      <div class="f"><label>Case Type</label><select id="f_ctype"><option>Criminal / FIR / Bail</option><option>Civil / Suit</option><option>Family / Matrimonial</option><option>Property / Real Estate</option><option>Cheque Bounce / NI Act</option><option>Labour / Employment</option><option>Consumer / NCDRC</option><option>Cyber / IT Law</option><option>Motor Accident / MACT</option><option>Constitutional / PIL</option><option>Company / Business</option><option>Tax / GST</option><option>Arbitration / ADR</option><option>General</option></select></div>
+      <div class="f"><label>Case Type</label><select id="f_ctype"><option>General</option><option>Commercial / Contracts</option><option>Litigation / Disputes</option><option>Family</option><option>Employment</option><option>Property</option><option>Immigration</option><option>Intellectual Property</option><option>Criminal / FIR / Bail</option><option>Civil / Suit</option><option>Family / Matrimonial</option><option>Property / Real Estate</option><option>Cheque Bounce / NI Act</option><option>Labour / Employment</option><option>Consumer / NCDRC</option><option>Cyber / IT Law</option><option>Motor Accident / MACT</option><option>Constitutional / PIL</option><option>Company / Business</option><option>Tax / GST</option><option>Arbitration / ADR</option></select></div>
       <div class="f"><label>Status</label><select id="f_st"><option>Active</option><option>Pending</option><option>Urgent</option><option>Closed</option><option>Archived</option></select></div>
     </div>
-    <div class="fr"><div class="f"><label>Court</label><input id="f_court" placeholder="Court name"></div><div class="f"><label>Case Number</label><input id="f_cnum" placeholder="Cr. Case No. 123/2026"></div></div>
+    <div class="fr"><div class="f"><label>Court</label><input id="f_court" placeholder="Court name"></div><div class="f"><label>Case Number</label><input id="f_cnum" placeholder="Court or matter reference"></div></div>
     <div class="fr"><div class="f"><label>Hearing Date</label><input id="f_hd" type="date"></div><div class="f"><label>Opposing Party</label><input id="f_opp" placeholder="State / Respondent"></div></div>
-    <div class="fr"><div class="f"><label>Phone</label><input id="f_ph" type="tel" placeholder="9XXXXXXXXX"></div><div class="f"><label>Email</label><input id="f_em" type="email" placeholder="client@email.com"></div></div>
-    <div class="f" style="margin-bottom:10px"><label>Address</label><input id="f_addr" placeholder="City, State"></div>
-    <div class="fr"><div class="f"><label>Fee Agreed (₹)</label><input id="f_fee" type="number" placeholder="50000"></div><div class="f"><label>Retainer (₹)</label><input id="f_ret" type="number" placeholder="10000"></div></div>
+    <div class="fr"><div class="f"><label>Phone</label><input id="f_ph" type="tel" placeholder="Include country code"></div><div class="f"><label>Email</label><input id="f_em" type="email" placeholder="client@email.com"></div></div>
+    <div class="f" style="margin-bottom:10px"><label>Address</label><input id="f_addr" placeholder="City, region, country"></div>
+    <div class="fr"><div class="f"><label>Fee agreed (matter currency)</label><input id="f_fee" type="number" placeholder="50000"></div><div class="f"><label>Retainer (matter currency)</label><input id="f_ret" type="number" placeholder="10000"></div></div>
     <div class="f" style="margin-bottom:0"><label>Initial Notes</label><textarea id="f_notes" rows="2" placeholder="Case background…"></textarea></div>
     <div class="modal-btns"><button class="m-cancel" onclick="closeModal()">Cancel</button><button class="m-save" onclick="saveCase()">Save Case</button></div>
   </div>
@@ -382,7 +385,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tx);font-size:14px
 <script>
 var CKEY='lhc_cases',TKEY='lhc_time',NKEY='lhc_notes',AKEY='lhc_activity';
 var selId=null,editId=null,filt='All',sortBy='date';
-var timerSec=0,timerRunning=false,timerCid=null,timerIv=null;
+var timerSec=0,timerRunning=false,timerCid=null,timerIv=null,timerStarted=0,timerMatter=null;
 
 function toggleTheme(){LHCTheme.toggle();updateTIco();}
 function updateTIco(){var d=document.documentElement.getAttribute('data-theme')==='dark';var i=document.getElementById('themeIco');if(i)i.innerHTML=d?'<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>':'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';}
@@ -392,7 +395,7 @@ updateTIco();
 
 function openSidebar(){document.getElementById('sidebar').classList.add('open');document.getElementById('sidebarOv').classList.add('open');document.body.style.overflow='hidden';}
 function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarOv').classList.remove('open');document.body.style.overflow='';}
-function getCases(){try{return JSON.parse(localStorage.getItem(CKEY)||'[]');}catch{return[];}}
+function getCases(){try{return JSON.parse(localStorage.getItem(CKEY)||'[]').map(c=>({...c,country:LHCGlobal.countryOf(c),currency:LHCGlobal.currencyOf(c),hourlyRate:c.hourlyRate??(c.currency?0:1500)}));}catch{return[];}}
 function saveCases(d){localStorage.setItem(CKEY,JSON.stringify(d));}
 function getTimes(){try{return JSON.parse(localStorage.getItem(TKEY)||'[]');}catch{return[];}}
 function saveTimes(d){localStorage.setItem(TKEY,JSON.stringify(d));}
@@ -409,7 +412,7 @@ function setSort(s){sortBy=s;renderList();}
 function renderList(){
   var cases=getCases(),q=(document.getElementById('listQ').value||'').toLowerCase().trim();
   if(filt!=='All')cases=cases.filter(c=>c.status===filt);
-  if(q)cases=cases.filter(c=>(c.clientName||'').toLowerCase().includes(q)||(c.title||'').toLowerCase().includes(q)||(c.caseId||'').toLowerCase().includes(q)||(c.caseType||'').toLowerCase().includes(q));
+  if(q)cases=cases.filter(c=>LHCGlobal.escape(c.clientName||'').toLowerCase().includes(q)||LHCGlobal.escape(c.title||'').toLowerCase().includes(q)||LHCGlobal.escape(c.caseId||'').toLowerCase().includes(q)||LHCGlobal.escape(c.caseType||'').toLowerCase().includes(q));
   cases.sort(function(a,b){
     if(sortBy==='hearing')return new Date(a.hearingDate||0)-new Date(b.hearingDate||0);
     if(sortBy==='name')return(a.clientName||'').localeCompare(b.clientName||'');
@@ -419,33 +422,33 @@ function renderList(){
   if(!cases.length){el.innerHTML='<div style="padding:30px;text-align:center;color:var(--tx3);font-size:13px">No cases found</div>';return;}
   var now=new Date();
   el.innerHTML=cases.map(function(c){
-    var hp='',hd=c.hearingDate?new Date(c.hearingDate):null;
-    if(hd){var diff=Math.ceil((hd-now)/86400000);if(diff<0)hp='<span class="hear-pill hear-past">Overdue</span>';else if(diff<=3)hp='<span class="hear-pill hear-soon">'+hd.toLocaleDateString('en-IN',{day:'numeric',month:'short'})+'</span>';else hp='<span class="hear-pill hear-future">'+hd.toLocaleDateString('en-IN',{day:'numeric',month:'short'})+'</span>';}
+    var hp='',hd=c.hearingDate?new Date(c.hearingDate+'T12:00:00'):null;
+    if(hd){var diff=LHCGlobal.daysUntil(c.hearingDate);if(diff<0)hp='<span class="hear-pill hear-past">Overdue</span>';else if(diff<=3)hp='<span class="hear-pill hear-soon">'+hd.toLocaleDateString(LHCGlobal.get().locale,{day:'numeric',month:'short'})+'</span>';else hp='<span class="hear-pill hear-future">'+hd.toLocaleDateString(LHCGlobal.get().locale,{day:'numeric',month:'short'})+'</span>';}
     return '<div class="ci'+(c.id==selId?' sel':'')+'" onclick="selectCase('+c.id+')">'
-      +'<div class="ci-top"><span class="ci-id">'+(c.caseId||'—')+'</span><span class="sb sb-'+(c.status||'Active')+'">'+(c.status||'Active')+'</span></div>'
-      +'<div class="ci-name">'+(c.title||c.clientName||'Untitled')+'</div>'
-      +'<div class="ci-client">'+(c.clientName||'')+(c.court?' · '+c.court:'')+'</div>'
-      +'<div class="ci-meta"><span class="ci-type">'+(c.caseType||'General')+'</span>'+hp+'</div>'
+      +'<div class="ci-top"><span class="ci-id">'+LHCGlobal.escape(c.caseId||'—')+'</span><span class="sb sb-'+(c.status||'Active')+'">'+(c.status||'Active')+'</span></div>'
+      +'<div class="ci-name">'+LHCGlobal.escape(c.title||c.clientName||'Untitled')+'</div>'
+      +'<div class="ci-client">'+LHCGlobal.escape(c.clientName||'')+(c.court?' · '+LHCGlobal.escape(c.court):'')+'</div>'
+      +'<div class="ci-meta"><span class="ci-type">'+LHCGlobal.escape(c.caseType||'General')+'</span>'+hp+'</div>'
       +'</div>';
   }).join('');
 }
 function selectCase(id){selId=id;renderList();var c=getCases().find(x=>x.id==id);if(c)renderDetail(c);}
 function renderDetail(c){
-  var now=new Date(),hd=c.hearingDate?new Date(c.hearingDate):null;
-  var hearing=hd?hd.toLocaleDateString('en-IN',{weekday:'short',year:'numeric',month:'short',day:'numeric'}):'Not set';
+  var now=new Date(),hd=c.hearingDate?new Date(c.hearingDate+'T12:00:00'):null;
+  var hearing=hd?hd.toLocaleDateString(LHCGlobal.get().locale,{weekday:'short',year:'numeric',month:'short',day:'numeric'}):'Not set';
   var cdpill='';
-  if(hd){var diff=Math.ceil((hd-now)/86400000);if(diff<0)cdpill='<span class="cd-pill cd-soon">'+Math.abs(diff)+'d overdue</span>';else if(diff===0)cdpill='<span class="cd-pill cd-soon">TODAY</span>';else if(diff<=7)cdpill='<span class="cd-pill cd-near">'+diff+'d away</span>';else cdpill='<span class="cd-pill cd-ok">'+diff+'d away</span>';}
+  if(hd){var diff=LHCGlobal.daysUntil(c.hearingDate);if(diff<0)cdpill='<span class="cd-pill cd-soon">'+Math.abs(diff)+'d overdue</span>';else if(diff===0)cdpill='<span class="cd-pill cd-soon">TODAY</span>';else if(diff<=7)cdpill='<span class="cd-pill cd-near">'+diff+'d away</span>';else cdpill='<span class="cd-pill cd-ok">'+diff+'d away</span>';}
   var times=getTimes().filter(e=>e.caseId==c.id);
-  var totalM=times.reduce((s,e)=>s+(e.minutes||0),0),totalA=times.reduce((s,e)=>s+(e.amount||0),0);
+  var totalM=times.reduce((s,e)=>s+(e.minutes||0),0),totalA=times.filter(e=>LHCGlobal.currencyOf(e)===c.currency).reduce((s,e)=>s+Number(e.amount||0),0);
   var notes=getNotes()[c.id]||[];
   document.getElementById('detCol').innerHTML='<div class="det-wrap">'
     +'<div class="det-hd">'
     +'<div class="det-ico"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>'
-    +'<div class="det-info"><div class="det-title">'+(c.title||c.clientName)+'</div>'
-    +'<div class="det-client">Client: <strong>'+(c.clientName||'—')+'</strong>'+(c.phone?' · '+c.phone:'')+'</div>'
+    +'<div class="det-info"><div class="det-title">'+LHCGlobal.escape(c.title||c.clientName)+'</div>'
+    +'<div class="det-client">Client: <strong>'+LHCGlobal.escape(c.clientName||'—')+'</strong>'+(c.phone?' · '+LHCGlobal.escape(c.phone):'')+'</div>'
     +'<div class="det-row"><span class="sb sb-'+(c.status||'Active')+'">'+(c.status||'Active')+'</span>'
-    +(c.caseId?'<span style="font-size:10px;color:var(--tx3)">#'+c.caseId+'</span>':'')
-    +'<span style="font-size:10px;color:var(--tx3)">'+(c.caseType||'General')+'</span>'+cdpill+'</div></div>'
+    +(c.caseId?'<span style="font-size:10px;color:var(--tx3)">#'+LHCGlobal.escape(c.caseId)+'</span>':'')
+    +'<span style="font-size:10px;color:var(--tx3)">'+LHCGlobal.escape(c.caseType||'General')+'</span>'+cdpill+'</div></div>'
     +'<div class="det-acts">'
     +'<button class="btn" onclick="openModal('+c.id+')"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Edit</button>'
     +'<button class="btn btn-d" onclick="delCase('+c.id+')"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>Del</button>'
@@ -461,21 +464,23 @@ function renderDetail(c){
     +'<div id="tp-info" class="tab-panel active card"><div class="card-hd"><div class="card-ttl"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Case Info</div>'
     +'<select class="status-sel" onchange="qStatus('+c.id+',this.value)">'+['Active','Pending','Urgent','Closed','Archived'].map(s=>'<option'+(s===c.status?' selected':'')+'>'+s+'</option>').join('')+'</select></div>'
     +'<div class="card-body"><div class="info-grid">'
-    +'<div class="ii"><label>Case ID</label><span>'+(c.caseId||'—')+'</span></div>'
-    +'<div class="ii"><label>Case Number</label><span>'+(c.caseNumber||'—')+'</span></div>'
-    +'<div class="ii"><label>Court</label><span>'+(c.court||'—')+'</span></div>'
-    +'<div class="ii"><label>Type</label><span>'+(c.caseType||'General')+'</span></div>'
-    +'<div class="ii"><label>Opposing</label><span>'+(c.opposing||'—')+'</span></div>'
+    +'<div class="ii"><label>Case ID</label><span>'+LHCGlobal.escape(c.caseId||'—')+'</span></div>'
+    +'<div class="ii"><label>Case Number</label><span>'+LHCGlobal.escape(c.caseNumber||'—')+'</span></div>'
+    +'<div class="ii"><label>Region</label><span>'+LHCGlobal.escape(LHCGlobal.countryName(c.country)+(c.jurisdiction?' · '+c.jurisdiction:''))+'</span></div>'
+    +'<div class="ii"><label>Currency</label><span>'+LHCGlobal.escape(c.currency)+'</span></div>'
+    +'<div class="ii"><label>Court</label><span>'+LHCGlobal.escape(c.court||'—')+'</span></div>'
+    +'<div class="ii"><label>Type</label><span>'+LHCGlobal.escape(c.caseType||'General')+'</span></div>'
+    +'<div class="ii"><label>Opposing</label><span>'+LHCGlobal.escape(c.opposing||'—')+'</span></div>'
     +'<div class="ii"><label>Hearing</label><span>'+hearing+'</span></div>'
-    +'<div class="ii"><label>Fee Agreed</label><span>'+(c.fee?'₹'+Number(c.fee).toLocaleString('en-IN'):'—')+'</span></div>'
-    +'<div class="ii"><label>Retainer</label><span>'+(c.retainer?'₹'+Number(c.retainer).toLocaleString('en-IN'):'—')+'</span></div>'
-    +'<div class="ii"><label>Phone</label><span>'+(c.phone||'—')+'</span></div>'
-    +'<div class="ii"><label>Email</label><span>'+(c.email||'—')+'</span></div>'
-    +'<div class="ii"><label>Address</label><span>'+(c.address||'—')+'</span></div>'
-    +'<div class="ii"><label>Created</label><span>'+new Date(c.createdAt||Date.now()).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+'</span></div>'
-    +'</div>'+(c.notes?'<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)"><div style="font-size:10px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px">Background</div><div style="font-size:13px;white-space:pre-wrap">'+c.notes+'</div></div>':'')
+    +'<div class="ii"><label>Fee Agreed</label><span>'+(c.fee?LHCGlobal.money(c.fee,c.currency):'—')+'</span></div>'
+    +'<div class="ii"><label>Retainer</label><span>'+(c.retainer?LHCGlobal.money(c.retainer,c.currency):'—')+'</span></div>'
+    +'<div class="ii"><label>Phone</label><span>'+LHCGlobal.escape(c.phone||'—')+'</span></div>'
+    +'<div class="ii"><label>Email</label><span>'+LHCGlobal.escape(c.email||'—')+'</span></div>'
+    +'<div class="ii"><label>Address</label><span>'+LHCGlobal.escape(c.address||'—')+'</span></div>'
+    +'<div class="ii"><label>Created</label><span>'+LHCGlobal.date(c.createdAt||Date.now())+'</span></div>'
+    +'</div>'+(c.notes?'<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)"><div style="font-size:10px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px">Background</div><div style="font-size:13px;white-space:pre-wrap">'+LHCGlobal.escape(c.notes)+'</div></div>':'')
     +'</div></div>'
-    +'<div id="tp-time" class="tab-panel card"><div class="card-hd"><div class="card-ttl"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Time &amp; Expense</div><div style="font-size:11px;color:var(--tx2)">'+totalM+'m · ₹'+totalA.toLocaleString('en-IN')+'</div></div>'
+    +'<div id="tp-time" class="tab-panel card"><div class="card-hd"><div class="card-ttl"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Time &amp; Expense</div><div style="font-size:11px;color:var(--tx2)">'+totalM+'m · '+LHCGlobal.totalText(times)+'</div></div>'
     +'<div class="card-body">'
     +'<div class="timer-bar"><div><div class="timer-sub">Live Timer</div><div class="timer-disp" id="dt">00:00:00</div></div>'
     +'<button class="tbtn" id="dtS" onclick="startTimer('+c.id+')"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/static/site-icons.svg#play"/></svg> Start</button>'
@@ -496,10 +501,10 @@ function renderDetail(c){
     +'<div id="noteList">'+renderNoteList(c.id)+'</div></div></div>'
     +'<div id="tp-billing" class="tab-panel card"><div class="card-hd"><div class="card-ttl"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Billing</div><a href="/billing" class="btn btn-p" style="text-decoration:none;padding:5px 12px">Open Billing <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/static/site-icons.svg#arrow"/></svg></a></div>'
     +'<div class="card-body"><div class="info-grid" style="margin-bottom:14px">'
-    +'<div class="ii"><label>Fee Agreed</label><span style="color:var(--ok)">'+(c.fee?'₹'+Number(c.fee).toLocaleString('en-IN'):'—')+'</span></div>'
-    +'<div class="ii"><label>Retainer</label><span style="color:var(--am)">'+(c.retainer?'₹'+Number(c.retainer).toLocaleString('en-IN'):'—')+'</span></div>'
-    +'<div class="ii"><label>Time Billed</label><span style="color:var(--ac)">₹'+totalA.toLocaleString('en-IN')+' ('+totalM+'m)</span></div>'
-    +'<div class="ii"><label>Balance Due</label><span style="color:var(--er)">₹'+Math.max(0,(c.fee||0)-totalA-(c.retainer||0)).toLocaleString('en-IN')+'</span></div>'
+    +'<div class="ii"><label>Fee Agreed</label><span style="color:var(--ok)">'+(c.fee?LHCGlobal.money(c.fee,c.currency):'—')+'</span></div>'
+    +'<div class="ii"><label>Retainer</label><span style="color:var(--am)">'+(c.retainer?LHCGlobal.money(c.retainer,c.currency):'—')+'</span></div>'
+    +'<div class="ii"><label>Time Billed</label><span style="color:var(--ac)">'+LHCGlobal.money(totalA,c.currency)+' ('+totalM+'m)</span></div>'
+    +'<div class="ii"><label>Balance Due</label><span style="color:var(--er)">'+LHCGlobal.money(Math.max(0,(c.fee||0)-totalA-(c.retainer||0)),c.currency)+'</span></div>'
     +'</div><a href="/billing" class="btn btn-p" style="text-decoration:none;display:inline-flex">Generate Invoice <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/static/site-icons.svg#arrow"/></svg></a>'
     +'</div></div>'
     +'<div id="tp-docs" class="tab-panel card"><div class="card-hd"><div class="card-ttl"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Docs &amp; Tools</div></div>'
@@ -525,8 +530,8 @@ function swTab(btn,pid){
 function renderTEList(cid){
   var es=getTimes().filter(e=>e.caseId==cid).sort((a,b)=>new Date(b.date)-new Date(a.date));
   if(!es.length)return '<div style="text-align:center;padding:14px;color:var(--tx3);font-size:13px">No time entries</div>';
-  return es.map(function(e){var d=new Date(e.date).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
-    return '<div class="te-row"><div class="te-d">'+d+'</div><div class="te-n">'+(e.note||'Entry')+'</div><div class="te-m">'+e.minutes+'m</div><div class="te-a">₹'+((e.amount||0)).toLocaleString('en-IN')+'</div><button class="del-btn" onclick="delTE('+e.id+','+cid+')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>';
+  return es.map(function(e){var d=LHCGlobal.date(e.date,{day:'numeric',month:'short'});
+    return '<div class="te-row"><div class="te-d">'+d+'</div><div class="te-n">'+LHCGlobal.escape(e.note||'Entry')+'</div><div class="te-m">'+e.minutes+'m</div><div class="te-a">'+LHCGlobal.money(e.amount,LHCGlobal.currencyOf(e))+'</div><button class="del-btn" onclick="delTE('+e.id+','+cid+')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>';
   }).join('');
 }
 function addTE(cid){
@@ -534,26 +539,28 @@ function addTE(cid){
   var n=document.getElementById('te_n').value.trim()||'Time entry';
   var d=document.getElementById('te_d').value;
   if(!m||m<1){showToast('Enter duration');return;}
-  var es=getTimes();es.push({id:Date.now(),caseId:cid,minutes:m,note:n,date:d||new Date().toISOString(),amount:Math.round(m/60*1500)});
+  var c=getCases().find(c=>c.id==cid);var rate=Number(c.hourlyRate||0);
+  var es=getTimes();es.push({id:Date.now(),caseId:cid,caseName:c.clientName,caseIdStr:c.caseId,minutes:m,note:n,date:d||LHCGlobal.dateKey(),rate,amount:LHCGlobal.round(m/60*rate,c.currency),...LHCGlobal.stamp(c)});
   saveTimes(es);document.getElementById('te_m').value='';document.getElementById('te_n').value='';
   document.getElementById('teList').innerHTML=renderTEList(cid);
   logAct('Added '+m+'min to case #'+cid,'time');showToast('Time saved');
 }
-function delTE(eid,cid){saveTimes(getTimes().filter(e=>e.id!=eid));document.getElementById('teList').innerHTML=renderTEList(cid);showToast('Deleted');}
+function delTE(eid,cid){if(getTimes().find(e=>e.id==eid)?.invoiceId){showToast('This entry belongs to a saved invoice');return;}saveTimes(getTimes().filter(e=>e.id!=eid));document.getElementById('teList').innerHTML=renderTEList(cid);showToast('Deleted');}
 function startTimer(cid){
-  if(timerRunning)stopTimer(selId);
-  timerRunning=true;timerSec=0;timerCid=cid;
+  if(timerRunning)stopTimer(timerCid);
+  timerRunning=true;timerSec=0;timerCid=cid;timerStarted=Date.now();timerMatter=getCases().find(c=>c.id==cid);
   var s=document.getElementById('dtS'),st=document.getElementById('dtSt');if(s)s.style.display='none';if(st)st.style.display='';
-  timerIv=setInterval(function(){timerSec++;var h=Math.floor(timerSec/3600),m=Math.floor((timerSec%3600)/60),s=timerSec%60;var el=document.getElementById('dt');if(el)el.textContent=[h,m,s].map(x=>String(x).padStart(2,'0')).join(':');},1000);
+  timerIv=setInterval(function(){timerSec=Math.floor((Date.now()-timerStarted)/1000);var h=Math.floor(timerSec/3600),m=Math.floor((timerSec%3600)/60),s=timerSec%60;var el=document.getElementById('dt');if(el)el.textContent=[h,m,s].map(x=>String(x).padStart(2,'0')).join(':');},1000);
 }
 function stopTimer(cid){
   if(!timerRunning)return;
   clearInterval(timerIv);timerRunning=false;
   var s=document.getElementById('dtS'),st=document.getElementById('dtSt');if(s)s.style.display='';if(st)st.style.display='none';
   var el=document.getElementById('dt');if(el)el.textContent='00:00:00';
-  var mins=Math.round(timerSec/60);timerSec=0;timerCid=null;
+  var mins=Math.round((Date.now()-timerStarted)/60000);timerSec=0;cid=timerCid;timerCid=null;
   if(mins<1){showToast('Under 1 min');return;}
-  var es=getTimes();es.push({id:Date.now(),caseId:cid,minutes:mins,note:'Timer',date:new Date().toISOString(),amount:Math.round(mins/60*1500)});
+  var c=timerMatter;if(!c){showToast('Matter no longer exists');return;}var rate=Number(c.hourlyRate||0);
+  var es=getTimes();es.push({id:Date.now(),caseId:cid,caseName:c.clientName,caseIdStr:c.caseId,minutes:mins,note:'Timer',date:new Date().toISOString(),rate,amount:LHCGlobal.round(mins/60*rate,c.currency),...LHCGlobal.stamp(c)});
   saveTimes(es);var tl=document.getElementById('teList');if(tl)tl.innerHTML=renderTEList(cid);
   logAct('Timer: '+mins+'min for #'+cid,'time');showToast('Saved '+mins+'min');
 }
@@ -561,7 +568,7 @@ function renderNoteList(cid){
   var ns=getNotes()[cid]||[];
   if(!ns.length)return '<div style="text-align:center;padding:14px;color:var(--tx3);font-size:13px">No notes yet</div>';
   return ns.slice().reverse().map(function(n,i){
-    return '<div class="note-item"><div class="note-hd"><span class="note-ts">'+new Date(n.ts).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</span><button class="del-btn" onclick="delNote('+cid+','+i+')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="note-body">'+n.text.replace(/</g,'&lt;')+'</div></div>';
+    return '<div class="note-item"><div class="note-hd"><span class="note-ts">'+LHCGlobal.date(n.ts,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</span><button class="del-btn" onclick="delNote('+cid+','+i+')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="note-body">'+n.text.replace(/</g,'&lt;')+'</div></div>';
   }).join('');
 }
 function addNote(cid){
@@ -585,6 +592,12 @@ function openModal(id){
   var c=id?getCases().find(x=>x.id==id):null;
   var map={f_cn:'clientName',f_cid:'caseId',f_ct:'title',f_court:'court',f_cnum:'caseNumber',f_ph:'phone',f_em:'email',f_addr:'address',f_fee:'fee',f_ret:'retainer',f_notes:'notes',f_opp:'opposing'};
   Object.keys(map).forEach(function(fid){var el=document.getElementById(fid);if(el)el.value=c?c[map[fid]]||'':'';});
+  document.getElementById('f_country').value=c?c.country:LHCGlobal.get().country;
+  document.getElementById('f_currency').value=c?c.currency:LHCGlobal.get().currency;
+  document.getElementById('f_currency').disabled=Boolean(c);
+  document.getElementById('f_jurisdiction').value=c?c.jurisdiction||'':LHCGlobal.get().jurisdiction;
+  document.getElementById('f_rate').value=c?c.hourlyRate:LHCGlobal.get().hourlyRate;
+  document.getElementById('f_st').value=c?c.status:'Active';
   var ts=document.getElementById('f_ctype');
   ts.querySelector('[data-imported]')?.remove();
   if(c&&c.caseType&&!Array.from(ts.options).some(option=>option.value===c.caseType)){
@@ -599,10 +612,18 @@ function openModal(id){
 }
 function closeModal(){document.getElementById('caseModal').classList.remove('open');editId=null;}
 function saveCase(){
+  var wasEditing=Boolean(editId);
+  var hourlyRate=Number(document.getElementById('f_rate').value);
+  if(!Number.isFinite(hourlyRate)||hourlyRate<0||hourlyRate>1e9){showToast('Enter a valid hourly rate');return;}
+  if(['f_fee','f_ret'].some(id=>!Number.isFinite(Number(document.getElementById(id).value))||Number(document.getElementById(id).value)<0)){showToast('Fees and retainers must be 0 or greater');return;}
   var cn=document.getElementById('f_cn').value.trim();if(!cn){showToast('Enter client name');return;}
   var cases=getCases();
   var c=editId?cases.find(x=>x.id==editId):{id:Date.now(),createdAt:new Date().toISOString()};
   if(!editId)cases.push(c);
+  c.country=document.getElementById('f_country').value;
+  c.jurisdiction=document.getElementById('f_jurisdiction').value.trim();
+  c.currency=document.getElementById('f_currency').value;
+  c.hourlyRate=hourlyRate;
   c.clientName=cn;
   var cid=document.getElementById('f_cid').value.trim();
   if(!editId)c.caseId=cid||'C'+(cases.length).toString().padStart(3,'0');
@@ -622,7 +643,7 @@ function saveCase(){
   saveCases(cases);logAct((editId?'Edited':'Created')+' case: '+cn,'case');closeModal();renderList();
   if(!editId){selId=c.id;renderList();selectCase(c.id);}
   else if(selId==editId)selectCase(editId);
-  showToast(editId?'Updated':'Case created');
+  showToast(wasEditing?'Matter updated':'Matter created');
 }
 function delCase(id){
   if(!confirm('Delete this case and all its time entries?'))return;
@@ -635,15 +656,16 @@ function delCase(id){
 function exportCase(id){
   var c=getCases().find(x=>x.id==id);if(!c)return;
   var es=getTimes().filter(e=>e.caseId==id),ns=getNotes()[id]||[];
-  var txt='CASE: '+c.title+'\nID: '+c.caseId+'\nClient: '+c.clientName+' / '+c.phone+'\nCourt: '+c.court+'\nType: '+c.caseType+'\nStatus: '+c.status+'\nHearing: '+c.hearingDate+'\nFee: '+c.fee+'\n\nTIME ENTRIES\n'+es.map(e=>new Date(e.date).toLocaleDateString('en-IN')+' | '+e.minutes+'min | ₹'+e.amount+' | '+e.note).join('\n')+'\n\nNOTES\n'+ns.map(n=>new Date(n.ts).toLocaleDateString('en-IN')+': '+n.text).join('\n');
+  var txt='CASE: '+c.title+'\nID: '+c.caseId+'\nClient: '+c.clientName+' / '+c.phone+'\nCourt: '+c.court+'\nType: '+c.caseType+'\nStatus: '+c.status+'\nHearing: '+c.hearingDate+'\nFee: '+LHCGlobal.money(c.fee,c.currency)+'\nCountry: '+LHCGlobal.countryName(c.country)+'\nJurisdiction: '+(c.jurisdiction||'')+'\n\nTIME ENTRIES\n'+es.map(e=>LHCGlobal.date(e.date)+' | '+e.minutes+'min | '+LHCGlobal.money(e.amount,LHCGlobal.currencyOf(e))+' | '+e.note).join('\n')+'\n\nNOTES\n'+ns.map(n=>LHCGlobal.date(n.ts)+': '+n.text).join('\n');
   var a=document.createElement('a');a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(txt);a.download='Case_'+c.caseId+'.txt';a.click();showToast('Exported');
 }
 function exportAll(){
   var cases=getCases();
-  var csv='ID,Client,Title,Type,Status,Court,Hearing,Fee\n'+cases.map(c=>[c.caseId,c.clientName,c.title,c.caseType,c.status,c.court,c.hearingDate,c.fee].map(v=>(v||'').toString().replace(/,/g,' ')).join(',')).join('\n');
+  var csv=LHCGlobal.csv([['ID','Client','Title','Type','Status','Court','Hearing','Country','Jurisdiction','Currency','Fee'],...cases.map(c=>[c.caseId,c.clientName,c.title,c.caseType,c.status,c.court,c.hearingDate,c.country,c.jurisdiction,c.currency,Number(c.fee||0)])]);
   var a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download='Cases.csv';a.click();showToast(cases.length+' cases exported');
 }
 function showToast(msg){var t=document.getElementById('toast');document.getElementById('toastMsg').textContent=msg;t.style.transform='translateX(-50%) translateY(0)';t.style.opacity='1';setTimeout(()=>{t.style.transform='translateX(-50%) translateY(80px)';t.style.opacity='0';},3000);}
+var regionalCountry=document.getElementById('f_country');regionalCountry.add(new Option('Global / unspecified',''));LHCGlobal.COUNTRIES.map(code=>[LHCGlobal.countryName(code),code]).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([name,code])=>regionalCountry.add(new Option(name,code)));LHCGlobal.currencies.forEach(code=>document.getElementById('f_currency').add(new Option(code,code)));
 renderList();
 
 </script>

@@ -70,7 +70,13 @@ def check_rate(ip: str) -> bool:
 async def security_headers(request: Request, call_next):
     ip = request.client.host if request.client else "unknown"
 
-    if not check_rate(ip):
+    # Public assets must not consume the allowance for pages and API calls.
+    # A first PWA visit fetches the shell plus its scripts, styles and icons.
+    path = request.url.path
+    static_asset = path.startswith("/static/") or path in {
+        "/favicon.svg", "/favicon.ico", "/manifest.json", "/sw.js",
+    }
+    if not static_asset and not check_rate(ip):
         logger.warning("Rate limit hit — IP: %s", ip)
         return JSONResponse(
             status_code=429,
@@ -160,7 +166,7 @@ async def llms_text():
 async def verify_portal(request: Request):
     html_path = os.path.join(os.path.dirname(__file__), "templates", "verify.html")
     try:
-        return HTMLResponse(content=open(html_path).read())
+        return HTMLResponse(content=Path(html_path).read_text(encoding="utf-8"))
     except FileNotFoundError:
         raise HTTPException(status_code=500, detail="Template not found")
 
@@ -171,14 +177,23 @@ async def tools():
 
 @app.get("/profile", response_class=HTMLResponse)
 async def get_profile():
-    with open(BASE_DIR / "templates/profile.html", "r", encoding="utf-8") as f:
-        return f.read()
+    return public_page("profile.html")
+
+@app.get("/regions", response_class=HTMLResponse)
+async def regions():
+    return public_page("regions.html")
+
+
+@app.get("/document-draft", response_class=HTMLResponse)
+async def document_draft():
+    return public_page("document-draft.html")
+
 
 @app.get("/vakalatnama", response_class=HTMLResponse)
 async def vakalatnama(request: Request):
     html_path = os.path.join(os.path.dirname(__file__), "templates", "vakalatnama.html")
     try:
-        return HTMLResponse(content=open(html_path).read())
+        return HTMLResponse(content=Path(html_path).read_text(encoding="utf-8"))
     except FileNotFoundError:
         raise HTTPException(status_code=500, detail="Template not found")
 
@@ -187,7 +202,7 @@ async def vakalatnama(request: Request):
 async def memo_appearance(request: Request):
     html_path = os.path.join(os.path.dirname(__file__), "templates", "memo-appearance.html")
     try:
-        return HTMLResponse(content=open(html_path).read())
+        return HTMLResponse(content=Path(html_path).read_text(encoding="utf-8"))
     except FileNotFoundError:
         raise HTTPException(status_code=500, detail="Template not found")
 
@@ -201,7 +216,7 @@ async def stamp_generator(request: Request):
 async def bail_bond(request: Request):
     html_path = os.path.join(os.path.dirname(__file__), "templates", "bail-bond.html")
     try:
-        return HTMLResponse(content=open(html_path).read())
+        return HTMLResponse(content=Path(html_path).read_text(encoding="utf-8"))
     except FileNotFoundError:
         raise HTTPException(status_code=500, detail="Template not found")
 
@@ -209,24 +224,24 @@ async def bail_bond(request: Request):
 @app.get("/bns-lookup", response_class=HTMLResponse)
 async def bns_lookup(request: Request):
     p = os.path.join(os.path.dirname(__file__), "templates", "bns-lookup.html")
-    return HTMLResponse(content=open(p).read())
+    return HTMLResponse(content=Path(p).read_text(encoding="utf-8"))
 
 @app.get("/limitation-calculator", response_class=HTMLResponse)
 async def limitation_calculator(request: Request):
     p = os.path.join(os.path.dirname(__file__), "templates", "limitation-calculator.html")
-    return HTMLResponse(content=open(p).read())
+    return HTMLResponse(content=Path(p).read_text(encoding="utf-8"))
 
 @app.get("/court-fee", response_class=HTMLResponse)
 async def court_fee(request: Request):
     p = os.path.join(os.path.dirname(__file__), "templates", "court-fee.html")
-    return HTMLResponse(content=open(p).read())
+    return HTMLResponse(content=Path(p).read_text(encoding="utf-8"))
 
 
 @app.get("/legal-notice", response_class=HTMLResponse)
 async def legal_notice(request: Request):
     p = os.path.join(os.path.dirname(__file__), "templates", "legal-notice.html")
     try:
-        return HTMLResponse(content=open(p).read())
+        return HTMLResponse(content=Path(p).read_text(encoding="utf-8"))
     except FileNotFoundError:
         raise HTTPException(status_code=500, detail="Template not found")
 
@@ -234,19 +249,19 @@ async def legal_notice(request: Request):
 @app.get("/law-converter", response_class=HTMLResponse)
 async def law_converter(request: Request):
     p = os.path.join(os.path.dirname(__file__), "templates", "law-converter.html")
-    return HTMLResponse(content=open(p).read())
+    return HTMLResponse(content=Path(p).read_text(encoding="utf-8"))
 
 @app.get("/legal-dictionary", response_class=HTMLResponse)
 async def legal_dictionary(request: Request):
     p = os.path.join(os.path.dirname(__file__), "templates", "legal-dictionary.html")
-    return HTMLResponse(content=open(p).read())
+    return HTMLResponse(content=Path(p).read_text(encoding="utf-8"))
 
 
 @app.get("/women-children-law", response_class=HTMLResponse)
 async def women_children_law(request: Request):
     p = os.path.join(os.path.dirname(__file__), "templates", "women-children-law.html")
     try:
-        return HTMLResponse(content=open(p).read())
+        return HTMLResponse(content=Path(p).read_text(encoding="utf-8"))
     except FileNotFoundError:
         raise HTTPException(status_code=500, detail="Template not found")
 
@@ -254,7 +269,7 @@ async def women_children_law(request: Request):
 @app.get("/legal-notice-custom", response_class=HTMLResponse)
 async def legal_notice_custom(request: Request):
     p = os.path.join(os.path.dirname(__file__), "templates", "legal-notice-custom.html")
-    return HTMLResponse(content=open(p).read())
+    return HTMLResponse(content=Path(p).read_text(encoding="utf-8"))
 
 
 import smtplib
@@ -400,7 +415,7 @@ class AnswerIn(PydanticBase):
 @app.get("/legal-qa")
 async def qa_page():
     p = os.path.join(os.path.dirname(__file__), "templates", "legal-qa.html")
-    return HTMLResponse(content=open(p).read())
+    return HTMLResponse(content=Path(p).read_text(encoding="utf-8"))
 
 @app.get("/api/qa/questions")
 async def get_questions():
@@ -508,7 +523,7 @@ def verify_admin(request: Request):
 @app.get("/admin-lhc-qa-panel")
 async def admin_page():
     p = os.path.join(os.path.dirname(__file__), "templates", "admin-qa.html")
-    return HTMLResponse(content=open(p).read())
+    return HTMLResponse(content=Path(p).read_text(encoding="utf-8"))
 
 @app.post("/api/admin/qa/login")
 async def admin_login(body: AdminLogin):

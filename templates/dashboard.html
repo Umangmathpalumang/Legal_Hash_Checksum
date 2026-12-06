@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-<script src="/static/analytics.js?v=20261120-tracking"></script>
+<script src="/static/analytics.js?v=20261206-global"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard — legalhashchecksum.com</title>
@@ -369,9 +369,11 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tx);min-height:100
 .tour-trigger:hover{color:var(--ac);background:var(--acs)}
 .tour-trigger svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;flex-shrink:0}
 </style>
-<link rel="stylesheet" href="/static/workspace.css">
-<script src="/static/workspace.js" defer></script>
+<link rel="stylesheet" href="/static/workspace.css?v=20261206-global">
+<script src="/static/workspace.js?v=20261206-global" defer></script>
 <link rel="stylesheet" href="/static/ui-icons.css">
+<script src="/static/global.js?v=20261206-global"></script>
+<link rel="stylesheet" href="/static/global.css?v=20261206-global">
 </head>
 <body class="lhc-workspace lhc-dashboard">
 
@@ -548,7 +550,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tx);min-height:100
       <div class="stat-tile amber">
         <div class="stat-icon amber"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
         <div class="stat-lbl">Billed This Month</div>
-        <div class="stat-val amber" id="tileBilled">₹0</div>
+        <div class="stat-val amber" id="tileBilled">0</div>
         <div class="stat-badge warn" id="tileBilledSub"></div>
       </div>
       <div class="stat-tile purple">
@@ -659,16 +661,16 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tx);min-height:100
       <div class="card-body">
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end">
           <div class="ifield"><label>Client Name</label><input id="iName" type="text" placeholder="e.g. Ramesh Kumar"></div>
-          <div class="ifield"><label>Phone</label><input id="iPhone" type="tel" placeholder="98XXXXXXXX"></div>
+          <div class="ifield"><label>Phone</label><input id="iPhone" type="tel" placeholder="Include country code"></div>
           <div class="ifield"><label>Case Type</label>
             <select id="iType">
-              <option>Criminal / FIR / Bail</option><option>Civil / Suit</option><option>Family / Matrimonial</option>
+              <option>Criminal</option><option>Civil / Suit</option><option>Family / Matrimonial</option>
               <option>Property / Real Estate</option><option>Cheque Bounce / NI Act</option><option>Labour / Employment</option>
               <option>Consumer / NCDRC</option><option>Cyber / IT Law</option><option>Motor Accident / MACT</option>
-              <option>Constitutional</option><option>Company / Business</option><option>Tax / GST</option><option>General</option>
+              <option>Constitutional</option><option>Company / Business</option><option>Tax</option><option>General</option>
             </select>
           </div>
-          <div class="ifield"><label>Court</label><input id="iCourt" type="text" placeholder="e.g. District Court, Lucknow"></div>
+          <div class="ifield"><label>Court</label><input id="iCourt" type="text" placeholder="Court or tribunal (optional)"></div>
           <div class="ifield"><label>First Hearing</label><input id="iHearing" type="date"></div>
           <div style="display:flex;align-items:flex-end">
             <button class="btn-intake" onclick="quickIntake()"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/static/site-icons.svg#plus"/></svg> Create Case</button>
@@ -728,7 +730,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tx);min-height:100
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
         <div class="ifield"><label>Case Type</label>
           <select id="mi_type">
-            <option>Criminal / FIR / Bail</option><option>Civil / Suit</option><option>Family / Matrimonial</option>
+            <option>Criminal</option><option>Civil / Suit</option><option>Family / Matrimonial</option>
             <option>Property / Real Estate</option><option>Cheque Bounce / NI Act</option><option>General</option>
           </select>
         </div>
@@ -783,7 +785,7 @@ function saveTime(d){localStorage.setItem(TIME_KEY,JSON.stringify(d));}
 function addActivity(text,type){var a=getActivity();a.unshift({text,type,ts:new Date().toISOString()});localStorage.setItem(ACT_KEY,JSON.stringify(a.slice(0,50)));}
 
 /* GREETING */
-(function(){var h=new Date().getHours(),g=h<12?'Good morning, Advocate':h<17?'Good afternoon, Advocate':'Good evening, Advocate';var el=document.getElementById('greetUser');if(el)el.textContent=g;})();
+(function(){var h=Number(new Intl.DateTimeFormat('en-GB',{hour:'numeric',hourCycle:'h23',timeZone:LHCGlobal.get().timeZone}).format(new Date())),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';var el=document.getElementById('greetUser');if(el)el.textContent=g;})();
 
 /* STAT TILES */
 function updateTiles(){
@@ -792,17 +794,17 @@ function updateTiles(){
   document.getElementById('tileActiveCases').textContent=active;
   document.getElementById('tileTotalCases').textContent=cases.length+' total';
   var now=new Date(),m=now.getMonth(),y=now.getFullYear();
-  var entries=getTimeEntries().filter(e=>{var d=new Date(e.date);return d.getMonth()===m&&d.getFullYear()===y;});
+  var entries=getTimeEntries().filter(e=>LHCGlobal.dateKey(e.date).slice(0,7)===LHCGlobal.dateKey().slice(0,7));
   var hrs=entries.reduce((s,e)=>s+(e.minutes||0),0)/60;
   document.getElementById('tileHours').textContent=hrs.toFixed(1)+'h';
   document.getElementById('tileHoursSub').textContent=entries.length+' entries';
   var billed=entries.reduce((s,e)=>s+(e.amount||0),0);
-  document.getElementById('tileBilled').textContent='₹'+billed.toLocaleString('en-IN');
-  document.getElementById('tileBilledSub').textContent=billed>0?'this month':'No entries yet';
-  var upcoming=cases.filter(c=>c.hearingDate&&new Date(c.hearingDate)>=now).sort((a,b)=>new Date(a.hearingDate)-new Date(b.hearingDate));
+  document.getElementById('tileBilled').textContent=LHCGlobal.totalText(entries);
+  document.getElementById('tileBilledSub').textContent=entries.length?'Currencies shown separately':'No entries yet';
+  var upcoming=cases.filter(c=>c.hearingDate&&c.hearingDate>=LHCGlobal.dateKey()).sort((a,b)=>new Date(a.hearingDate)-new Date(b.hearingDate));
   if(upcoming.length){
     var next=upcoming[0],d=new Date(next.hearingDate);
-    document.getElementById('tileNextHearing').textContent=d.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+    document.getElementById('tileNextHearing').textContent=d.toLocaleDateString(LHCGlobal.get().locale,{day:'numeric',month:'short'});
     document.getElementById('tileNextHearingCase').textContent=next.title||next.clientName;
   } else {
     document.getElementById('tileNextHearing').textContent='—';
@@ -820,7 +822,7 @@ function renderBarChart(){
     return;
   }
   var months=[];
-  for(var i=5;i>=0;i--){var d=new Date();d.setMonth(d.getMonth()-i);months.push({label:d.toLocaleString('en-IN',{month:'short'}),m:d.getMonth(),y:d.getFullYear()});}
+  for(var i=5;i>=0;i--){var d=new Date();d.setMonth(d.getMonth()-i);months.push({label:d.toLocaleString(LHCGlobal.get().locale,{month:'short'}),m:d.getMonth(),y:d.getFullYear()});}
   var html=months.map(function(mo){
     var open=cases.filter(c=>{var d=new Date(c.createdAt||0);return d.getMonth()===mo.m&&d.getFullYear()===mo.y;}).length;
     var closed=cases.filter(c=>{var d=new Date(c.closedAt||0);return c.status==='Closed'&&d.getMonth()===mo.m&&d.getFullYear()===mo.y;}).length;
@@ -863,13 +865,13 @@ function renderDonut(){
 function renderHearings(){
   var cases=getCases();
   var now=new Date();
-  var upcoming=cases.filter(c=>c.hearingDate&&new Date(c.hearingDate)>=now).sort((a,b)=>new Date(a.hearingDate)-new Date(b.hearingDate)).slice(0,5);
+  var upcoming=cases.filter(c=>c.hearingDate&&c.hearingDate>=LHCGlobal.dateKey()).sort((a,b)=>new Date(a.hearingDate)-new Date(b.hearingDate)).slice(0,5);
   var el=document.getElementById('hearingsList');
   if(!upcoming.length){el.innerHTML='<div class="empty-state"><div class="es-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="es-title">No upcoming hearings</div><div class="es-sub">Add a case with a hearing date to see it here</div><a href="/cases" class="es-btn">+ Add Case</a></div>';return;}
   el.innerHTML=upcoming.map(function(c){
-    var d=new Date(c.hearingDate);
-    var dow=d.toLocaleString('en-IN',{weekday:'short'});
-    return '<div class="hearing-item"><div class="hi-date"><div class="hi-day">'+d.getDate()+'</div><div class="hi-mon">'+d.toLocaleString('en-IN',{month:'short'})+'</div></div><div class="hi-info"><div class="hi-title">'+(c.title||c.clientName||'Case')+'</div><div class="hi-court">'+(c.court||'Court not set')+'</div></div><div class="hi-dow '+dow+'">'+dow+'</div></div>';
+    var d=new Date(c.hearingDate+'T12:00:00');
+    var dow=d.toLocaleString(LHCGlobal.get().locale,{weekday:'short'});
+    return '<div class="hearing-item"><div class="hi-date"><div class="hi-day">'+d.getDate()+'</div><div class="hi-mon">'+d.toLocaleString(LHCGlobal.get().locale,{month:'short'})+'</div></div><div class="hi-info"><div class="hi-title">'+LHCGlobal.escape(c.title||c.clientName||'Case')+'</div><div class="hi-court">'+LHCGlobal.escape(c.court||'Court not set')+'</div></div><div class="hi-dow '+dow+'">'+dow+'</div></div>';
   }).join('');
 }
 
@@ -880,9 +882,9 @@ function renderRecentCases(){
   if(!cases.length){el.innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--tx3);padding:24px">No cases yet</td></tr>';return;}
   var statusMap={Active:'sb-active',Pending:'sb-pending',Closed:'sb-closed',Urgent:'sb-urgent'};
   el.innerHTML=cases.map(function(c){
-    var d=c.hearingDate?new Date(c.hearingDate).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'—';
+    var d=c.hearingDate?new Date(c.hearingDate+'T12:00:00').toLocaleDateString(LHCGlobal.get().locale,{day:'numeric',month:'short'}):'—';
     var sb=statusMap[c.status]||'sb-pending';
-    return '<tr><td class="case-name">'+(c.caseId||'—')+'<br><span style="font-size:11px;color:var(--tx3);font-weight:400">'+(c.title||'')+'</span></td><td>'+(c.clientName||'—')+'</td><td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(c.caseType||c.type||'—')+'</td><td>'+d+'</td><td><span class="status-badge '+sb+'">'+(c.status||'Active')+'</span></td></tr>';
+    return '<tr><td class="case-name">'+LHCGlobal.escape(c.caseId||'—')+'<br><span style="font-size:11px;color:var(--tx3);font-weight:400">'+LHCGlobal.escape(c.title||'')+'</span></td><td>'+LHCGlobal.escape(c.clientName||'—')+'</td><td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+LHCGlobal.escape(c.caseType||c.type||'—')+'</td><td>'+d+'</td><td><span class="status-badge '+sb+'">'+(c.status||'Active')+'</span></td></tr>';
   }).join('');
 }
 
@@ -896,8 +898,8 @@ function renderActivity(){
   el.innerHTML=acts.map(function(a){
     var ic=icons[a.type]||icons.case,cl=typeColor[a.type]||'blue';
     var t=new Date(a.ts),diff=Math.floor((Date.now()-t)/1000);
-    var ago=diff<60?'just now':diff<3600?Math.floor(diff/60)+'m ago':diff<86400?Math.floor(diff/3600)+'h ago':t.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
-    return '<div class="activity-item"><div class="activity-icon '+cl+'">'+ic+'</div><div class="activity-text">'+a.text+'</div><div class="activity-time">'+ago+'</div></div>';
+    var ago=diff<60?'just now':diff<3600?Math.floor(diff/60)+'m ago':diff<86400?Math.floor(diff/3600)+'h ago':LHCGlobal.date(a.ts,{day:'numeric',month:'short'});
+    return '<div class="activity-item"><div class="activity-icon '+cl+'">'+ic+'</div><div class="activity-text">'+LHCGlobal.escape(a.text).replace(/&lt;(\/?)strong&gt;/g,'<$1strong>')+'</div><div class="activity-time">'+ago+'</div></div>';
   }).join('');
 }
 
@@ -905,15 +907,20 @@ function renderActivity(){
 function updateTimerCase(){var s=document.getElementById('timerCaseSelect');document.getElementById('timerCaseName').textContent=s.options[s.selectedIndex]?.text||'No case selected';}
 function populateCaseSelect(){
   var cases=getCases();var sel=document.getElementById('timerCaseSelect');
-  sel.innerHTML='<option value="">Select case…</option>'+cases.map(c=>'<option value="'+c.id+'">'+(c.clientName||'Case')+' — '+(c.caseId||'')+'</option>').join('');
+  sel.innerHTML='<option value="">Select case…</option>'+cases.map(c=>'<option value="'+c.id+'">'+LHCGlobal.escape(c.clientName||'Case')+' — '+LHCGlobal.escape(c.caseId||'')+'</option>').join('');
 }
+var timerStarted=0,timerMatter=null,timerRate=0;
 function toggleTimer(){
   if(timerRunning){stopTimer();return;}
-  timerRunning=true;timerSecs=0;
+  timerMatter=getCases().find(c=>c.id==document.getElementById('timerCaseSelect').value);
+  if(!timerMatter){showToast('Select a matter first');return;}
+  timerRate=timerMatter.hourlyRate??(!timerMatter.currency?1500:LHCGlobal.rateFor(timerMatter.currency));
+  document.getElementById('timerCaseSelect').disabled=true;
+  timerRunning=true;timerSecs=0;timerStarted=Date.now();
   document.getElementById('timerStartBtn').style.display='none';
   document.getElementById('timerStopBtn').style.display='';
   timerInterval=setInterval(function(){
-    timerSecs++;
+    timerSecs=Math.floor((Date.now()-timerStarted)/1000);
     var h=Math.floor(timerSecs/3600),m=Math.floor((timerSecs%3600)/60),s=timerSecs%60;
     document.getElementById('timerDisplay').textContent=[h,m,s].map(x=>String(x).padStart(2,'0')).join(':');
   },1000);
@@ -924,11 +931,13 @@ function stopTimer(){
   document.getElementById('timerStartBtn').style.display='';
   document.getElementById('timerStopBtn').style.display='none';
   document.getElementById('timerDisplay').textContent='00:00:00';
-  var mins=Math.round(timerSecs/60);if(mins<1){showToast('Timer stopped (under 1 min)');return;}
-  var caseId=document.getElementById('timerCaseSelect').value;
+  document.getElementById('timerCaseSelect').disabled=false;
+  var mins=Math.round((Date.now()-timerStarted)/60000);if(mins<1){showToast('Timer stopped (under 1 min)');return;}
+  var caseId=timerMatter.id;
   var caseName=document.getElementById('timerCaseName').textContent;
   var entries=getTimeEntries();
-  entries.push({id:Date.now(),caseId,caseName,minutes:mins,amount:Math.round(mins/60*1500),date:new Date().toISOString(),note:'Timer entry'});
+  var c=timerMatter;var context=LHCGlobal.stamp(c);var rate=timerRate;
+  entries.push({id:Date.now(),caseId,caseName,minutes:mins,rate,amount:LHCGlobal.round(mins/60*rate,context.currency),date:new Date().toISOString(),note:'Timer entry',...context});
   saveTime(entries);
   addActivity('Logged <strong>'+mins+' min</strong> for '+caseName,'time');
   showToast('Saved '+mins+' minutes');
@@ -940,7 +949,7 @@ function quickIntake(){
   var name=document.getElementById('iName').value.trim();
   if(!name){showToast('Enter client name');return;}
   var cases=getCases();
-  var c={id:Date.now(),clientName:name,phone:document.getElementById('iPhone').value.trim(),caseType:document.getElementById('iType').value,court:document.getElementById('iCourt').value.trim(),hearingDate:document.getElementById('iHearing').value,status:'Active',createdAt:new Date().toISOString(),caseId:'C'+(cases.length+1).toString().padStart(3,'0'),title:name+' v. —'};
+  var c={...LHCGlobal.stamp(),hourlyRate:LHCGlobal.get().hourlyRate,id:Date.now(),clientName:name,phone:document.getElementById('iPhone').value.trim(),caseType:document.getElementById('iType').value,court:document.getElementById('iCourt').value.trim(),hearingDate:document.getElementById('iHearing').value,status:'Active',createdAt:new Date().toISOString(),caseId:'C'+(cases.length+1).toString().padStart(3,'0'),title:name+' v. —'};
   cases.push(c);saveCases(cases);
   addActivity('New client intake: <strong>'+name+'</strong> ('+c.caseType+')','client');
   document.getElementById('iName').value='';document.getElementById('iPhone').value='';document.getElementById('iCourt').value='';document.getElementById('iHearing').value='';
@@ -949,7 +958,7 @@ function quickIntake(){
 function modalIntake(){
   var name=document.getElementById('mi_name').value.trim();if(!name){showToast('Enter name');return;}
   var cases=getCases();
-  var c={id:Date.now(),clientName:name,phone:document.getElementById('mi_phone').value.trim(),email:document.getElementById('mi_email').value.trim(),address:document.getElementById('mi_addr').value.trim(),caseType:document.getElementById('mi_type').value,court:document.getElementById('mi_court').value.trim(),status:'Active',createdAt:new Date().toISOString(),caseId:'C'+(cases.length+1).toString().padStart(3,'0'),title:name+' v. —',notes:document.getElementById('mi_notes').value.trim()};
+  var c={...LHCGlobal.stamp(),hourlyRate:LHCGlobal.get().hourlyRate,id:Date.now(),clientName:name,phone:document.getElementById('mi_phone').value.trim(),email:document.getElementById('mi_email').value.trim(),address:document.getElementById('mi_addr').value.trim(),caseType:document.getElementById('mi_type').value,court:document.getElementById('mi_court').value.trim(),status:'Active',createdAt:new Date().toISOString(),caseId:'C'+(cases.length+1).toString().padStart(3,'0'),title:name+' v. —',notes:document.getElementById('mi_notes').value.trim()};
   cases.push(c);saveCases(cases);
   addActivity('New client: <strong>'+name+'</strong>','client');
   document.getElementById('intakeModal').style.display='none';
@@ -967,7 +976,7 @@ refreshAll();
   var AREA_CLASS={criminal:'criminal',civil:'civil','family / matrimonial':'family',family:'family',tax:'tax',constitutional:'constitutional'};
   function areaClass(a){return AREA_CLASS[(a||'general').toLowerCase()]||'general';}
   function escHtml(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-  function shortDate(d){try{return new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});}catch{return '';}}
+  function shortDate(d){try{return new Date(d+'T00:00:00').toLocaleDateString(LHCGlobal.get().locale,{day:'numeric',month:'short'});}catch{return '';}}
 
   var AREA_COLORS={criminal:'var(--er)',civil:'var(--ac)',family:'var(--pu)',tax:'var(--am)',constitutional:'var(--teal)',general:'var(--tx3)'};
 
@@ -1033,7 +1042,7 @@ var STEPS=[
    desc:"Fresh Supreme Court and High Court rulings appear in this strip every week, filtered by practice area. Click any pill to read the full order — no legal database login needed."},
   {sel:'#upgradeChip',pos:'right',
    title:"Go unlimited anytime",
-   desc:"The free plan gives you 3 uses per tool per month. Upgrade to Pro for unlimited documents, all judgment digests, a desktop app, and priority support — starting at ₹399/month."},
+   desc:"The web tools are free to use. Set your regional defaults in Profile. Paid plans on the pricing page are a preview and are not available yet."},
   {sel:null,pos:'center',
    title:"You're all set!",
    desc:"Start by clicking '+ New Case' in the top-right corner. Every hearing reminder, invoice, and document flows naturally from there. Good luck in court!",

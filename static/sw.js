@@ -1,11 +1,11 @@
 /* Cache the public app shell for offline use. API requests go to the server. */
-const CACHE = 'lhc-v6';
+const CACHE = 'lhc-v7-global';
 const SHELL = [
-  '/', '/tools', '/dashboard', '/cases', '/billing', '/hash',
+  '/', '/profile', '/regions', '/document-draft', '/tools', '/dashboard', '/cases', '/billing', '/hash',
   '/download', '/judgments', '/alerts', '/static/lhc-core.js?v=20261120-tracking', '/manifest.json',
-  '/static/site.css', '/static/site.js', '/static/site-icons.svg', '/static/analytics.js?v=20261120-tracking',
-  '/static/directory.css', '/static/directory.js?v=20261120-tracking', '/static/evidence.css',
-  '/static/workspace.css', '/static/workspace.js', '/static/ui-icons.css',
+  '/static/global.js?v=20261206-global', '/static/global.css?v=20261206-global', '/static/profile.js?v=20261206-global', '/static/document-draft.js?v=20261206-global', '/static/billing.js?v=20261206-global', '/static/site.css?v=20261206-global', '/static/site.js?v=20261206-global', '/static/site-icons.svg', '/static/site-icons.svg?v=20261206-global', '/static/analytics.js?v=20261206-global',
+  '/static/directory.css?v=20261206-global', '/static/directory.js?v=20261206-global', '/static/evidence.css',
+  '/static/workspace.css?v=20261206-global', '/static/workspace.js?v=20261206-global', '/static/ui-icons.css',
   '/favicon.svg', '/static/icon-192.png', '/static/icon-512.png'
 ];
 
