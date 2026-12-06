@@ -2,6 +2,8 @@
 
 Legal Hash Checksum now has a worldwide layer alongside its India collection. The original blue identity and layered SVG logo are retained. The interface is English; regional date/number formats do not translate the interface or legal content.
 
+Hash PDF/CSV reports share one result pipeline for single files and batches. Changing files or algorithms invalidates previous results; report buttons stay disabled until current hashes are ready. The release checks include a real synthetic PDF, algorithm changes, duplicate filenames, replacement during a slow read, and read failures.
+
 New or unsaved regional profiles default to **Global / unspecified · INR**. Explicitly saved regional settings are respected, and existing record currencies are unchanged.
 
 ## Working features

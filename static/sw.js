@@ -1,5 +1,5 @@
 /* Cache the public app shell for offline use. API requests go to the server. */
-const CACHE = 'lhc-v8-inr';
+const CACHE = 'lhc-v9-hash-exports';
 const SHELL = [
   '/', '/profile', '/regions', '/document-draft', '/tools', '/dashboard', '/cases', '/billing', '/hash',
   '/download', '/judgments', '/alerts', '/static/lhc-core.js?v=20261120-tracking', '/manifest.json',
