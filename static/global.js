@@ -327,7 +327,7 @@
           const bar = document.createElement("div");
           bar.className = "regional-bar no-print";
           bar.innerHTML =
-            '<svg class="ui-icon" aria-hidden="true"><use href="/static/site-icons.svg#globe"/></svg><span>' +
+            '<svg class="ui-icon" aria-hidden="true"><use href="/static/site-icons.svg?v=20261206-global#globe"/></svg><span>' +
             escape(countryName(settings.country)) +
             " · " +
             escape(settings.currency) +

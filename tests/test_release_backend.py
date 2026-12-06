@@ -5,6 +5,7 @@ import smtplib
 import unittest
 from unittest.mock import AsyncMock, MagicMock, patch
 from html.parser import HTMLParser
+from urllib.parse import urlsplit
 
 from fastapi.testclient import TestClient
 import main
@@ -17,7 +18,7 @@ class AssetParser(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
-        key = 'src' if tag in ('script', 'img') else 'href' if tag == 'link' else None
+        key = 'src' if tag in ('script', 'img') else 'href' if tag in ('link', 'use') else None
         value = values.get(key, '')
         if value.startswith('/static/'):
             self.assets.append(value)
@@ -55,7 +56,13 @@ class ReleaseBackend(unittest.TestCase):
                 parser = AssetParser()
                 parser.feed(response.text)
                 for asset in parser.assets:
-                    self.assertEqual(self.client.get(asset).status_code, 200, asset)
+                    asset_response = self.client.get(asset)
+                    self.assertEqual(asset_response.status_code, 200, asset)
+                    fragment = urlsplit(asset).fragment
+                    if fragment and '/site-icons.svg' in asset:
+                        self.assertIn('id="'+fragment+'"', asset_response.text, asset)
+                        if fragment == 'globe':
+                            self.assertIn('?v=', asset, 'New icons need a fresh URL for existing caches')
 
     def test_asset_loading_does_not_exhaust_dynamic_request_allowance(self):
         for _ in range(main.RATE_LIMIT + 5):
