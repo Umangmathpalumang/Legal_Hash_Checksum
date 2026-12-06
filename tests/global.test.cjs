@@ -7,12 +7,15 @@ global.localStorage = {
 };
 const G = require("../static/global.js");
 beforeEach(() => storage.clear());
-test("new browser has global defaults; existing records retain India defaults", () => {
+test("unsaved regional defaults are Global / INR; legacy record metadata is preserved", () => {
   assert.equal(G.get().country, "");
-  assert.equal(G.get().currency, "USD");
-  storage.set("lhc_cases", JSON.stringify([{ id: 1, fee: 5000 }]));
-  assert.equal(G.get().country, "IN");
   assert.equal(G.get().currency, "INR");
+  storage.set("lhc_cases", JSON.stringify([{ id: 1, fee: 5000 }]));
+  assert.equal(G.get().country, "");
+  assert.equal(G.countryOf({id: 1}), "IN");
+  G.save({...G.get(), country: "US", currency: "USD"});
+  assert.equal(G.get().country, "US");
+  assert.equal(G.get().currency, "USD");
 });
 test("changing profile never relabels legacy money or matter context", () => {
   G.save({
@@ -40,7 +43,7 @@ test("invalid and corrupted settings do not crash the workspace", () => {
   assert.throws(() => G.save({ ...G.get(), currency: "<svg>" }));
   assert.throws(() => G.save({ ...G.get(), hourlyRate: -1 }));
   storage.set(G.KEY, "{malformed");
-  assert.equal(G.get().currency, "USD");
+  assert.equal(G.get().currency, "INR");
 });
 test("unavailable browser storage is reported on save", () => {
   const original = localStorage.setItem;
