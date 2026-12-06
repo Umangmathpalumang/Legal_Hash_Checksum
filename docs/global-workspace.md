@@ -2,6 +2,8 @@
 
 Legal Hash Checksum now has a worldwide layer alongside its India collection. The original blue identity and layered SVG logo are retained. The interface is English; regional date/number formats do not translate the interface or legal content.
 
+New or unsaved regional profiles default to **Global / unspecified · INR**. Explicitly saved regional settings are respected, and existing record currencies are unchanged.
+
 ## Working features
 
 - `/profile`: professional identity, country/territory, free-text legal jurisdiction, supported billing currency, number/date format, IANA time zone and hourly rate. Existing `advName`, `advBar` and `advPhone` keys remain compatible with Indian forms.

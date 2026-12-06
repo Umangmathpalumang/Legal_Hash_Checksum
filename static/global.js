@@ -79,9 +79,9 @@
     Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
   function defaults() {
     return {
-      country: legacyUser() ? "IN" : "",
+      country: "",
       jurisdiction: "",
-      currency: legacyUser() ? "INR" : "USD",
+      currency: "INR",
       locale: legacyUser() ? "en-IN" : "en-GB",
       timeZone: browserZone(),
       hourlyRate: 0,
