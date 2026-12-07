@@ -53,6 +53,8 @@ jobs:
           PY
       - name: Backend routing, request guards and mocked delivery checks
         run: python -m unittest discover -s tests -p test_release_backend.py -v
+      - name: Single-file and batch hash export checks
+        run: python tests/hash_export_smoke.py --output-dir tests/output/hash-exports
       - name: Global workspace and PDF checks
         run: python tests/global_smoke.py --output-dir tests/output/global-preview
       - name: Indian form PDF regression checks
