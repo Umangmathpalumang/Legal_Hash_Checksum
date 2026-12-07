@@ -123,8 +123,8 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tx);min-height:100
 .page-greeting{font-size:13px;color:var(--tx2);font-weight:500;margin-top:1px}
 
 /* ── STAT TILES ── */
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
-.stat-tile{background:var(--sur);border:1px solid var(--bd);border-radius:14px;padding:18px;box-shadow:var(--sh);position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.stat-tile{background:var(--sur);border:1px solid var(--bd);border-radius:14px;padding:18px;box-shadow:var(--sh);position:relative;overflow:hidden;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 38px;grid-template-areas:"label icon" "value value" "badge badge";gap:8px 10px;align-content:start;transition:transform .15s,box-shadow .15s}
 .stat-tile:hover{transform:translateY(-1px);box-shadow:var(--shm)}
 .stat-tile::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:14px 14px 0 0}
 .stat-tile.blue::before{background:linear-gradient(90deg,var(--ac),var(--acl))}
@@ -132,12 +132,12 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tx);min-height:100
 .stat-tile.amber::before{background:linear-gradient(90deg,var(--am),#FCD34D)}
 .stat-tile.purple::before{background:linear-gradient(90deg,var(--pu),#A78BFA)}
 .stat-tile.teal::before{background:linear-gradient(90deg,var(--teal),#22D3EE)}
-.stat-lbl{font-size:11px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
-.stat-val{font-size:30px;font-weight:800;line-height:1;margin-bottom:8px;letter-spacing:-.5px}
+.stat-lbl{grid-area:label;min-width:0;align-self:center;font-size:11px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.07em;overflow-wrap:anywhere}
+.stat-val{grid-area:value;min-width:0;font-size:30px;font-weight:800;line-height:1.15;letter-spacing:-.5px}
 .stat-val.blue{color:var(--ac)}.stat-val.green{color:var(--ok)}.stat-val.amber{color:var(--am)}.stat-val.purple{color:var(--pu)}.stat-val.teal{color:var(--teal)}
-.stat-badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px}
+.stat-badge{grid-area:badge;justify-self:start;max-width:100%;min-width:0;display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;overflow-wrap:anywhere}
 .stat-badge.up{background:var(--oks);color:var(--ok)}.stat-badge.new{background:var(--acs);color:var(--ac)}.stat-badge.warn{background:var(--ams);color:var(--am)}
-.stat-icon{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.stat-icon{grid-area:icon;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center}
 .stat-icon.blue{background:var(--acs)}.stat-icon.green{background:var(--oks)}.stat-icon.amber{background:var(--ams)}.stat-icon.purple{background:var(--pus)}.stat-icon.teal{background:var(--teals)}
 .stat-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .stat-icon.blue svg{stroke:var(--ac)}.stat-icon.green svg{stroke:var(--ok)}.stat-icon.amber svg{stroke:var(--am)}.stat-icon.purple svg{stroke:var(--pu)}.stat-icon.teal svg{stroke:var(--teal)}
@@ -330,6 +330,9 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tx);min-height:100
   .stats-grid{grid-template-columns:repeat(2,1fr)}
   .stat-val{font-size:24px}
   .qa-grid{grid-template-columns:1fr}
+}
+@media(max-width:359px){
+  .stats-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media print{footer,.page-footer{display:none!important}}
 
@@ -557,7 +560,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tx);min-height:100
         <div class="stat-icon purple"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
         <div class="stat-lbl">Next Hearing</div>
         <div class="stat-val purple" id="tileNextHearing" style="font-size:18px;margin-top:4px">—</div>
-        <div class="stat-badge new" id="tileNextHearingCase" style="max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">No hearing set</div>
+        <div class="stat-badge new" id="tileNextHearingCase">No hearing set</div>
       </div>
     </div>
 
